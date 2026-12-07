@@ -33,7 +33,7 @@
   margin-bottom: 0
 
 .submitBtn
-  grid-column: auto
+  grid-column: 1 / -1
   padding: 10px 20px
   background-color: #3b82f6
   color: white
@@ -41,7 +41,7 @@
   border-radius: 6px
   font-weight: 600
   font-size: 14px
-  cursor: pointer
+  cursor: var(--black-hand-cursor)
   transition: background-color 0.2s
   align-self: flex-end
   
@@ -50,6 +50,12 @@
 
   &:active
     background-color: #1d4ed8
+
+.notificationMessage
+  grid-column: 1 / -1
+  margin: 0
+  color: #64748b
+  font-size: 13px
 
 @media (max-width: 768px)
   .form

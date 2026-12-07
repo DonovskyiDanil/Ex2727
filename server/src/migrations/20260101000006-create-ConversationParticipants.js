@@ -3,14 +3,14 @@ module.exports = {
     return queryInterface.createTable('ConversationParticipants', {
       conversationId: {
         type: Sequelize.INTEGER,
-        primaryKey: true, // Составной ключ
+        primaryKey: true, 
         field: 'conversationId',
         references: { model: 'Conversations', key: 'id' },
         onDelete: 'CASCADE',
       },
       userId: {
         type: Sequelize.INTEGER,
-        primaryKey: true, // Составной ключ
+        primaryKey: true, 
         field: 'userId',
         references: { model: 'Users', key: 'id' },
         onDelete: 'CASCADE',

@@ -1,0 +1,154 @@
+@use '../HowItWorksPage.module.sass' as vars
+
+.navDropdownWrap
+  position: relative
+  display: inline-flex
+  align-items: center
+
+.navLink
+  font-size: 16px
+  font-weight: 400
+  line-height: 24px
+  color: #475569
+  text-decoration: none
+  transition: color 150ms ease
+
+  &:hover
+    color: vars.$blue
+
+.navTriggerBtn
+  background: transparent
+  border: none
+  padding: 6px 0
+  font-family: inherit
+  cursor: pointer
+
+.navLinkActive
+  color: vars.$blue
+  font-weight: 600
+
+.aboutMenuPanel
+  position: absolute
+  top: calc(100% + 22px)
+  left: 50%
+  transform: translateX(-68%)
+  width: 620px
+  min-height: 205px
+  max-width: calc(100vw - 48px)
+  background-color: vars.$surface
+  border: 1px solid rgba(226, 232, 240, 0.95)
+  border-radius: 16px
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.16), 0 4px 16px rgba(15, 23, 42, 0.06)
+  display: grid
+  grid-template-columns: 1.55fr 0.85fr
+  overflow: hidden
+  z-index: 60
+  animation: aboutFadeIn 150ms ease-out
+
+@keyframes aboutFadeIn
+  from
+    opacity: 0
+    transform: translateX(-68%) translateY(-6px)
+  to
+    opacity: 1
+    transform: translateX(-68%) translateY(0)
+
+.menuColLeft
+  padding: 24px 22px
+  display: flex
+  flex-direction: column
+  justify-content: flex-start
+  border-right: 1px solid #f1f5f9
+
+.menuColRight
+  padding: 24px 22px
+  display: flex
+  flex-direction: column
+  justify-content: flex-start
+  gap: 10px
+
+.mainItem
+  display: flex
+  align-items: flex-start
+  gap: 14px
+  padding: 12px 14px
+  border-radius: 12px
+  text-decoration: none
+  cursor: pointer
+  transition: background-color 150ms ease
+
+  &:hover
+    background-color: #f8fafc
+
+.mainIconBox
+  width: 54px
+  height: 54px
+  border-radius: 12px
+  display: flex
+  align-items: center
+  justify-content: center
+  flex-shrink: 0
+  margin-top: 1px
+  overflow: hidden
+
+.mainImg
+  width: 54px
+  height: 54px
+  object-fit: contain
+  border-radius: 12px
+  display: block
+
+.mainBody
+  flex: 1
+  min-width: 0
+
+.mainTitleRow
+  display: inline-flex
+  align-items: center
+  gap: 4px
+  font-size: 13.5px
+  font-weight: 700
+  color: vars.$ink
+  margin-bottom: 4px
+  transition: color 150ms ease
+
+  .mainItem:hover &
+    color: vars.$blue
+
+.mainChevron
+  color: #94a3b8
+  transition: transform 150ms ease, color 150ms ease
+
+  .mainItem:hover &
+    transform: translateX(2px)
+    color: vars.$blue
+
+.mainDesc
+  margin: 0
+  font-size: 12px
+  line-height: 1.5
+  color: vars.$muted
+
+.sideLink
+  display: flex
+  align-items: center
+  gap: 10px
+  padding: 9px 12px
+  border-radius: 10px
+  font-size: 12.5px
+  font-weight: 500
+  color: #334155
+  text-decoration: none
+  transition: background-color 150ms ease, color 150ms ease
+
+  &:hover
+    background-color: #f8fafc
+    color: vars.$blue
+
+.sideIcon
+  color: #64748b
+  flex-shrink: 0
+  transition: color 150ms ease
+
+  .sideLink:hover &
+    color: vars.$blue

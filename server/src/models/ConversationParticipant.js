@@ -20,9 +20,19 @@ module.exports = (sequelize, DataTypes) => {
         key: 'id',
       },
     },
+    favoriteList: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: false,
+    },
+    blackList: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: false,
+    },
   }, {
-    tableName: 'ConversationParticipants', // Как в pgAdmin
-    timestamps: false, // В SQL-скрипте нет полей времени
+    tableName: 'ConversationParticipants', 
+    timestamps: false,
   });
 
   return ConversationParticipant;

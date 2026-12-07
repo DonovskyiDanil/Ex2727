@@ -29,7 +29,7 @@ module.exports.checkAuth = async (req, res, next) => {
       email: foundUser.email,
     });
   } catch (err) {
-    // ВЫВОД В ТЕРМИНАЛ VS CODE ДЛЯ ОТЛАДКИ
+
     console.error('------- AUTH ERROR (checkAuth) -------');
     console.error('Reason:', err.message);
     console.error('--------------------------------------');
@@ -49,7 +49,6 @@ module.exports.checkToken = async (req, res, next) => {
     req.tokenData = jwt.verify(accessToken, CONSTANTS.JWT_SECRET);
     next();
   } catch (err) {
-    // ВЫВОД В ТЕРМИНАЛ VS CODE ДЛЯ ОТЛАДКИ
     console.error('------- AUTH ERROR (checkToken) -------');
     console.error('Reason:', err.message);
     console.error('---------------------------------------');

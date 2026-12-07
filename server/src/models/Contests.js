@@ -17,6 +17,7 @@ module.exports = (sequelize, DataTypes) => {
     industry: { type: DataTypes.STRING, allowNull: true },
     focusOfWork: { type: DataTypes.TEXT, allowNull: true },
     targetCustomer: { type: DataTypes.TEXT, allowNull: true },
+    domainQuestion: { type: DataTypes.STRING, allowNull: true },
     styleName: { type: DataTypes.STRING, allowNull: true },
     nameVenture: { type: DataTypes.STRING, allowNull: true },
     typeOfTagline: { type: DataTypes.STRING, allowNull: true },

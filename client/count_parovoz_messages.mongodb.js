@@ -4,10 +4,10 @@ use('shm-chat');
 db.messages.aggregate([
   {
     $match: {
-      text: { $regex: /паровоз/i }
+      body: { $regex: /паровоз/i }
     }
   },
   {
-    $count: "total_parovoz_messages"
+    $count: "count"
   }
 ]);

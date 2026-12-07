@@ -14,7 +14,7 @@ import TryAgain from '../TryAgain/TryAgain';
 
 class CustomerDashboard extends React.Component {
   loadMore = () => {
-    // Calculate the correct offset based on current contests length
+
     const offset = this.props.contests ? this.props.contests.length : 0;
     this.props.getContests({
       limit: 8,
@@ -47,7 +47,7 @@ class CustomerDashboard extends React.Component {
   setContestList = () => {
     const array = [];
     const { contests } = this.props;
-    // Use combination of index and id to ensure unique keys
+
     for (let i = 0; i < contests.length; i++) {
       array.push(
         <ContestBox
@@ -117,7 +117,7 @@ class CustomerDashboard extends React.Component {
         </div>
         <div className={styles.contestsContainer}>
           {error ? (
-            <TryAgain getData={this.tryToGetContest()} />
+            <TryAgain getData={this.tryToGetContest} />
           ) : (
             <ContestsContainer
               isFetching={this.props.isFetching}

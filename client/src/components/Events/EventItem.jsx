@@ -1,35 +1,41 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import styles from './EventItem.module.sass';
 
 const EventItem = ({ event, onDelete, onExpire }) => {
   const [timeLeft, setTimeLeft] = useState(null);
   const [isNotified, setIsNotified] = useState(false);
   const [isExpired, setIsExpired] = useState(false);
+  const didNotify = useRef(false);
+  const didExpire = useRef(false);
 
   useEffect(() => {
+    didNotify.current = false;
+    didExpire.current = false;
+    setIsNotified(false);
+    setIsExpired(false);
+
     const calculate = () => {
       const now = new Date();
       const target = new Date(event.targetDate);
       const diffMs = target.getTime() - now.getTime();
       const diffSeconds = Math.floor(diffMs / 1000);
+      const reminderAt = target.getTime() - Number(event.notifyBefore) * 60_000;
 
-      // Check if should notify
-      if (diffSeconds <= (event.notifyBefore * 60) && !isNotified && diffSeconds > 0) {
+      if (Number.isFinite(reminderAt) && now.getTime() >= reminderAt && !didNotify.current) {
+        didNotify.current = true;
         setIsNotified(true);
-        // Send browser notification if permission granted
-        if ('Notification' in window && Notification.permission === 'granted') {
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
           new Notification(`🔔 ${event.title}`, {
             body: `Event "${event.title}" will happen in ${event.notifyBefore} minutes!`,
-            icon: '🎉'
           });
         }
       }
 
-      // Check if expired
       if (diffSeconds <= 0) {
         setIsExpired(true);
         setTimeLeft(0);
-        if (onExpire) {
+        if (onExpire && !didExpire.current) {
+          didExpire.current = true;
           onExpire();
         }
         return true;
@@ -47,7 +53,7 @@ const EventItem = ({ event, onDelete, onExpire }) => {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [event.targetDate, event.notifyBefore, onExpire, isNotified]);
+  }, [event.id, event.title, event.targetDate, event.notifyBefore, onExpire]);
 
   const formatTime = (seconds) => {
     if (seconds === null) return 'calculating...';

@@ -20,7 +20,7 @@ import ChatError from '../../../ChatError/ChatError';
 
 class Chat extends React.Component {
   componentDidMount() {
-    // Only subscribe to chat if user is authenticated
+
     if (this.props.userStore.data && this.props.userStore.data.id) {
       chatController.subscribeChat(this.props.userStore.data.id);
     }
@@ -28,7 +28,7 @@ class Chat extends React.Component {
   }
 
   componentWillUnmount() {
-    // Only unsubscribe if user was authenticated
+
     if (this.props.userStore.data && this.props.userStore.data.id) {
       chatController.unsubscribeChat(this.props.userStore.data.id);
     }
@@ -39,7 +39,7 @@ class Chat extends React.Component {
     const { chatMode, isShowChatsInCatalog } = this.props.chatStore;
     const userId = this.props.userStore.data?.id;
     
-    // Don't render if user is not authenticated
+  
     if (!userId) {
       return null;
     }
@@ -104,11 +104,11 @@ class Chat extends React.Component {
   };
 
   render() {
-    const { isExpanded, isShow, isShowCatalogCreation, error } =
+    const { isExpanded, isShow, isShowCatalogCreation, error, interlocutor } =
       this.props.chatStore;
     const userId = this.props.userStore.data?.id;
     
-    // Don't render chat if user is not authenticated
+
     if (!userId) {
       return null;
     }
@@ -122,7 +122,11 @@ class Chat extends React.Component {
       >
         {error && <ChatError getData={getPreviewChat} />}
         {isShowCatalogCreation && <CatalogCreation />}
-        {isExpanded ? <Dialog interlocutor={{ id: userId }} /> : this.renderDialogList()}
+        {isExpanded && interlocutor ? (
+          <Dialog interlocutor={interlocutor} userId={userId} />
+        ) : (
+          this.renderDialogList()
+        )}
         <div className={styles.toggleChat} onClick={() => changeShow()}>
           {isShow ? 'Hide Chat' : 'Show Chat'}
         </div>

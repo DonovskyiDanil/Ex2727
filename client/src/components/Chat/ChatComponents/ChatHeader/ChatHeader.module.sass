@@ -13,7 +13,7 @@
     display: flex
     justify-content: center
     align-items: center
-    cursor: pointer
+    cursor: var(--black-hand-cursor)
 
   .infoContainer
     flex: 1
@@ -42,8 +42,9 @@
           transition: font-size 0.2s ease
 
       img
-        height: 44px
         width: 44px
+        height: 44px
+        object-fit: cover
         border-radius: 50%
 
       span

@@ -1,0 +1,207 @@
+@use '../HowItWorksPage.module.sass' as vars
+
+.faqSection
+  padding: 76px 0
+  background: vars.$surface
+  border-top: none
+
+.faqContainer
+  max-width: 826px
+  margin: 0 auto
+  padding: 0 24px
+
+.sectionHeader
+  text-align: center
+  max-width: 720px
+  margin: 0 auto 47px
+
+.sectionTitle
+  margin: 0
+  color: vars.$ink
+  font-family: inherit
+  font-size: 28px
+  font-weight: 700
+  letter-spacing: normal
+  line-height: 1.3
+
+.faqTabs
+  width: 100%
+  max-width: 778px
+  height: 46px
+  display: flex
+  align-items: stretch
+  justify-content: center
+  gap: 0
+  margin: 0 auto 52px
+  padding: 0
+  border-radius: 14px
+  background: #f4f4f5
+  overflow-x: auto
+
+.faqTab
+  flex: 1 1 0
+  min-width: 0
+  min-height: 46px
+  display: flex
+  align-items: center
+  justify-content: center
+  padding: 0 12px
+  border: 0
+  background: transparent
+  color: #292929
+  font-family: inherit
+  font-size: 16px
+  font-weight: 400
+  line-height: 1.5
+  cursor: pointer
+  white-space: nowrap
+  transition: color 150ms ease, border-color 150ms ease
+
+  &:hover
+    color: vars.$ink
+
+.faqTabActive
+  border-radius: 14px
+  background: vars.$coral
+  color: #ffffff
+
+.faqGroup
+  margin-bottom: 42px
+  scroll-margin-top: 102px
+
+  &:last-child
+    margin-bottom: 0
+
+.faqGroupTitle
+  max-width: 760px
+  margin: 0 auto 24px
+  color: #377dff
+  font-family: inherit
+  font-size: 28px
+  font-weight: 700
+  letter-spacing: normal
+  line-height: 1.3
+
+.faqList
+  max-width: 760px
+  margin: 0 auto
+  display: flex
+  flex-direction: column
+  gap: 10px
+
+.faqCard
+  overflow: hidden
+  border: 1px solid #e8ebf3
+  border-radius: 14px
+  background: vars.$surface
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease
+
+  &:hover
+    border-color: #d7dbea
+
+.faqCardOpen
+  min-height: 182px
+  border-color: #347ff0
+  background: #347ff0
+
+  &:hover
+    border-color: #347ff0
+
+  .faqTrigger
+    min-height: 68px
+    color: #ffffff
+
+  .faqIcon
+    background: transparent
+    color: #ffffff
+
+.faqTrigger
+  width: 100%
+  min-height: 72px
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 20px
+  padding: 0 22px
+  border: 0
+  background: transparent
+  color: vars.$ink
+  font-family: inherit
+  font-size: 20px
+  font-weight: 700
+  line-height: 1.5
+  text-align: left
+  cursor: pointer
+  box-sizing: border-box
+
+.faqIcon
+  width: 22px
+  height: 22px
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  flex-shrink: 0
+  border-radius: 50%
+  color: vars.$blue
+
+.faqAnswer
+  margin: 0
+  padding: 18px 22px 28px
+  color: #ffffff
+  font-size: 16px
+  font-weight: 500
+  line-height: 1.5
+  white-space: pre-line
+
+.faqAnswerParagraph
+  margin: 0 0 12px
+
+  &:last-child
+    margin-bottom: 0
+
+.faqAnswerList
+  margin: 0 0 12px
+  padding-left: 18px
+
+  &:last-child
+    margin-bottom: 0
+
+.faqAnswerLink
+  color: inherit
+  text-decoration: underline
+  text-underline-offset: 2px
+
+@media (max-width: 560px)
+  .faqSection
+    padding: 60px 0
+
+  .faqContainer
+    padding: 0 18px
+
+  .faqTabs
+    justify-content: flex-start
+    margin-bottom: 30px
+
+  .faqTab
+    flex: 0 0 auto
+    padding: 0 16px
+
+  .faqGroupTitle,
+  .faqList
+    max-width: none
+
+  .faqGroupTitle
+    margin-bottom: 16px
+    font-size: 21px
+
+  .faqCardOpen
+    min-height: 0
+
+  .faqTrigger
+    min-height: 64px
+    padding: 0 16px
+    font-size: 16px
+
+  .faqAnswer
+    padding: 14px 16px 22px
+    font-size: 14px

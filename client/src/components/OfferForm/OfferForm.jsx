@@ -1,5 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
+import { toast } from 'react-toastify';
 import { Formik, Form } from 'formik';
 import CONTANTS from '../../constants';
 import {
@@ -43,15 +44,18 @@ const OfferForm = props => {
     );
   };
 
-  const setOffer = (values, { resetForm }) => {
+  const setOffer = async (values, { resetForm }) => {
     clearOfferError();
     const data = new FormData();
     data.append('contestId', contestId);
     data.append('contestType', contestType);
     data.append('offerData', values.offerData);
     data.append('customerId', customerId);
-    setNewOffer(data);
-    resetForm();
+    const result = await setNewOffer(data);
+    if (addOffer.fulfilled.match(result)) {
+      resetForm();
+      toast.success('Your offer was sent and is waiting for moderator approval');
+    }
   };
 
   const validationSchema =
@@ -75,15 +79,12 @@ const OfferForm = props => {
         }}
         validationSchema={validationSchema}
       >
-        {({ isValid, dirty }) => (
+        {() => (
           <Form className={styles.form}>
             {renderOfferInput()}
-            {/* Кнопка появится, когда форма заполнена корректно */}
-            {isValid && dirty && (
-              <button type='submit' className={styles.btnOffer}>
-                Send Offer
-              </button>
-            )}
+            <button type='submit' className={styles.btnOffer}>
+              Send Offer
+            </button>
           </Form>
         )}
       </Formik>

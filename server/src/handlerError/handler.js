@@ -9,6 +9,8 @@ module.exports = (err, req, res, next) => {
   }
   if (!err.message || !err.code) {
     res.status(500).send('Server Error');
+  } else if (err.code >= 500) {
+    res.status(err.code).send('Server Error');
   } else {
     res.status(err.code).send(err.message);
   }

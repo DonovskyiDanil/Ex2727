@@ -59,7 +59,15 @@ class CreatorDashboard extends React.Component {
   renderIndustryType = () => {
     const array = [];
     const { creatorFilter } = this.props;
-    const { industry } = this.props.dataForContest.data;
+    const industry = this.props.dataForContest.data?.industry;
+    if (!Array.isArray(industry)) {
+      return (
+        <p role="alert">
+          Industry filters are unavailable. Please refresh the page to try again.
+        </p>
+      );
+    }
+
     array.push(
       <option key={0} value={null}>
         Choose industry
@@ -137,8 +145,8 @@ class CreatorDashboard extends React.Component {
       contestId: obj.contestId ? obj.contestId : '',
       industry: obj.industry ? obj.industry : '',
       awardSort: obj.awardSort || 'asc',
-      ownEntries:
-        typeof obj.ownEntries === 'undefined' ? false : obj.ownEntries,
+      ownEntries: obj.ownEntries === 'true',
+      onlyActive: obj.onlyActive === 'true',
     };
     if (!isEqual(filter, this.props.creatorFilter)) {
       this.props.newFilter(filter);
@@ -217,6 +225,19 @@ class CreatorDashboard extends React.Component {
               })}
             >
               My Entries
+            </div>
+            <div
+              onClick={() =>
+                this.changePredicate({
+                  name: 'onlyActive',
+                  value: !creatorFilter.onlyActive,
+                })
+              }
+              className={classNames(styles.myEntries, {
+                [styles.activeMyEntries]: creatorFilter.onlyActive,
+              })}
+            >
+              Only Active
             </div>
             <div className={styles.inputContainer}>
               <span>By contest type</span>

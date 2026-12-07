@@ -7,7 +7,7 @@ class WebSocket {
     this.getState = getState;
     this.room = room;
     
-    // Для WebSocket используем localhost:5001, так как браузер подключается снаружи Docker
+
     const wsUrl = process.env.NODE_ENV === 'development' 
       ? `http://localhost:5001/${room}`
       : `${CONSTANTS.BASE_URL}${room}`;

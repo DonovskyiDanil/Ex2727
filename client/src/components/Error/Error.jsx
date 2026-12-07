@@ -1,20 +1,23 @@
 import React from 'react';
 import styles from './Error.module.sass';
 
-const Error = props => {
+const toText = (data) => (typeof data === 'string' && data.trim() ? data : null);
+
+const Error = (props) => {
   const getMessage = () => {
     const { status, data } = props;
+    const text = toText(data);
     switch (status) {
-      case 404:
-        return data;
       case 400:
-        return 'Check the input data';
-      case 409:
-        return data;
-      case 403:
-        return 'Bank decline transaction';
+        return text || 'Check the input data';
+      case 401:
+        return 'Unable to sign in. Please try again.';
+      case 403: 
+      case 404:
       case 406:
-        return data;
+      case 409:
+      case 423: 
+        return text || 'Server Error';
       default:
         return 'Server Error';
     }

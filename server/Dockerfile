@@ -1,6 +1,8 @@
-ARG VERSION=20-alpine
+ARG VERSION=22-alpine
 
 FROM node:$VERSION
+
+RUN npm install --global npm@11.6.2
 
 ARG NODE_ENV="development"
 
@@ -13,10 +15,7 @@ WORKDIR /server
 
 COPY package*.json ./
 
-RUN npm install -g nodemon
-RUN npm install -g sequelize-cli
-
-RUN npm install
+RUN npm ci
 
 RUN chown -R node:node /server/node_modules
 
@@ -24,5 +23,4 @@ COPY . .
 
 EXPOSE 5001
 
-CMD if [ ! -d "node_modules" ] || [ ! -f "node_modules/.package-lock.json" ]; then npm install; fi && sequelize db:migrate && sequelize db:seed:all && npm start
-# CMD npm start
+CMD ["npm", "start"]

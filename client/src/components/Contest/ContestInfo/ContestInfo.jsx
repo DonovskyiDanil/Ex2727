@@ -11,6 +11,7 @@ const ContestInfo = props => {
     typeOfTagline,
     brandStyle,
     typeOfName,
+    domainQuestion,
     styleName,
     contestType,
     title,
@@ -50,6 +51,7 @@ const ContestInfo = props => {
           <NameContestSpecialInfo
             typeOfName={typeOfName}
             styleName={styleName}
+            domainQuestion={domainQuestion}
           />
         ) : contestType === CONSTANTS.TAGLINE_CONTEST ? (
           <TaglineContestSpecialInfo

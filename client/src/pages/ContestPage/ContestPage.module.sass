@@ -10,7 +10,7 @@
   display: flex
   justify-content: center
   margin: 30px 0
-  
+
   & > div
     border: none
     background-color: transparent
@@ -20,7 +20,7 @@
     width: auto
 
   input
-    border: 1px solid #000000 // Черная рамка строго по тексту
+    border: 1px solid #000000
     padding: 8px 15px
     outline: none
     width: 250px
@@ -29,18 +29,21 @@
 
 .mainInfoContainer
   display: flex
-  flex-direction: row
-  padding-top: 20px
-  width: 1200px
+  align-items: flex-start
+  gap: 32px
+  box-sizing: border-box
+  width: 100%
+  max-width: 1200px
+  padding: 20px
   margin: 0 auto 50px
-  @media(max-width: 1200px)
-    width: auto
+  @media(max-width: 800px)
+    flex-direction: column
 
   .infoContainer
-    width: 80%
+    min-width: 0
+    width: auto
     box-shadow: 0 5px 10px 3px rgba(0, 0, 0, 0.1)
-    margin-right: 40px
-    flex: 1 1
+    flex: 1 1 auto
     display: flex
     flex-direction: column
 
@@ -50,6 +53,15 @@
       align-self: stretch
       border-top: 1px solid #f3f3f3
       padding: 15px
+
+      .pendingOffers
+        align-self: flex-end
+        color: #c58a27
+        font-size: 14px
+        margin: 0 4px 8px
+
+        .pendingReviewLabel
+          color: #000
 
       .offers
         width: 100%
@@ -61,7 +73,7 @@
       background-color: #f3f3f3
 
       .btn
-        cursor: pointer
+        cursor: var(--black-hand-cursor)
         background-color: #6b8ab1
         padding: 11px 15px
         color: white
@@ -70,3 +82,9 @@
       .activeBtn
         background-color: white
         color: #333
+
+  @media(max-width: 500px)
+    padding: 16px 12px
+
+    .infoContainer
+      width: 100%

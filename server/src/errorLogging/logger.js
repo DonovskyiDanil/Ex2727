@@ -11,8 +11,17 @@ module.exports = (err) => {
   const errorObj = {
     message: err.message || 'No message',
     time: Date.now(),
-    code: err.code || 500,
-    stackTrace: err.stack || {},
+    code: Number.isInteger(err.statusCode)
+      ? err.statusCode
+      : Number.isInteger(err.code)
+        ? err.code
+        : 500,
+    stackTrace: {
+      name: err.name || 'Error',
+      frames: typeof err.stack === 'string'
+        ? err.stack.split('\n').slice(1).map((frame) => frame.trim())
+        : [],
+    },
   };
 
   let logs = [];

@@ -22,7 +22,7 @@ export const checkAuth = decorateAsyncThunk({
       ? await restController.loginRequest(authInfo)
       : await restController.registerRequest(authInfo);
     
-    // Сохраняем токен из ответа сервера
+
     if (response.data && response.data.token) {
       localStorage.setItem(CONSTANTS.ACCESS_TOKEN, response.data.token);
     }

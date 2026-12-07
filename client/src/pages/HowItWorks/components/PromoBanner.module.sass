@@ -1,0 +1,150 @@
+.promoBar
+  height: 71px
+  box-sizing: border-box
+  background: linear-gradient(90deg, #b91c1c 0%, #ef4444 45%, #7f1d1d 100%)
+  color: #ffffff
+  padding: 0 16px
+  position: relative
+  z-index: 50
+
+.promoInner
+  position: relative
+  box-sizing: border-box
+  max-width: 1552px
+  width: 100%
+  height: 100%
+  margin: 0 auto
+  display: flex
+  align-items: center
+  justify-content: flex-end
+  gap: 16px
+
+.promoMessage
+  display: flex
+  flex-direction: column
+  align-items: center
+  gap: 0
+  margin: 0
+  position: absolute
+  left: 50%
+  top: 50%
+  transform: translate(-50%, -50%)
+  text-align: center
+
+.promoTitle
+  font-weight: 700
+  font-size: 18px
+  line-height: 1.35
+  white-space: nowrap
+
+.promoSub
+  color: rgba(255, 255, 255, 0.92)
+  font-size: 13px
+  font-weight: 500
+  line-height: 1.35
+  white-space: nowrap
+
+.promoRight
+  display: inline-flex
+  align-items: center
+  gap: 12px
+  flex-shrink: 0
+
+.countdownLabel
+  font-size: 13px
+  font-weight: 500
+  color: #ffffff
+  white-space: nowrap
+
+.countdownBoxes
+  display: inline-flex
+  align-items: flex-start
+  gap: 6px
+
+.timeUnit
+  display: flex
+  flex-direction: column
+  align-items: center
+  gap: 3px
+
+.timeBox
+  min-width: 34px
+  height: 34px
+  padding: 0 6px
+  box-sizing: border-box
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  background: rgba(90, 15, 15, 0.65)
+  border: 1px solid rgba(255, 255, 255, 0.25)
+  border-radius: 5px
+  color: #ffffff
+  font-size: 15px
+  font-weight: 700
+  line-height: 1
+
+.timeLabel
+  font-size: 9px
+  font-weight: 600
+  letter-spacing: 0.04em
+  color: rgba(255, 255, 255, 0.85)
+  line-height: 1
+
+.promoBtn
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  height: 36px
+  padding: 0 18px
+  border-radius: 999px
+  background: rgba(90, 15, 15, 0.55)
+  border: 1px solid rgba(255, 255, 255, 0.45)
+  color: #ffffff
+  font-size: 13px
+  font-weight: 700
+  text-decoration: none
+  white-space: nowrap
+  transition: background-color 150ms ease, transform 150ms ease
+
+  &:hover
+    background: rgba(90, 15, 15, 0.8)
+    transform: translateY(-1px)
+
+@media (max-width: 1180px)
+  .promoInner
+    justify-content: space-between
+
+  .promoMessage
+    position: static
+    align-items: flex-start
+    transform: none
+    text-align: left
+
+@media (max-width: 780px)
+  .promoBar
+    height: auto
+    min-height: 62px
+    padding: 8px 16px
+
+  .promoInner
+    flex-wrap: wrap
+    gap: 10px
+
+  .countdownLabel
+    display: none
+
+@media (max-width: 560px)
+  .promoRight
+    width: 100%
+    justify-content: space-between
+    gap: 8px
+
+  .timeBox
+    min-width: 30px
+    height: 30px
+    font-size: 13px
+
+  .promoBtn
+    height: 32px
+    padding: 0 12px
+    font-size: 12px

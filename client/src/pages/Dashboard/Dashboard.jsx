@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import CONSTANTS from '../../constants';
 import CustomerDashboard from '../../components/CustomerDashboard/CustomerDashboard';
 import CreatorDashboard from '../../components/CreatorDashboard/CreatorDashboard';
@@ -8,8 +8,11 @@ import CreatorDashboard from '../../components/CreatorDashboard/CreatorDashboard
 const Dashboard = props => {
   const navigate = useNavigate();
   const params = useParams();
-
   const { role } = useSelector(state => state.userStore.data);
+  if (role === CONSTANTS.MODERATOR) {
+    return <Navigate to="/offersReview" replace />;
+  }
+
   return role === CONSTANTS.CUSTOMER ? (
     <CustomerDashboard navigate={navigate} params={params} />
   ) : (

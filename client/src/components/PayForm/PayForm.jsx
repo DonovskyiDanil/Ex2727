@@ -14,13 +14,20 @@ const PayForm = (props) => {
   };
 
   const pay = (values) => {
-    props.sendRequest({
-      number: values.number.replace(/\s/g, ''), // Удаляем пробелы из номера карты
+    const cardDetails = {
+      number: values.number.replace(/\s/g, ''),
       expiry: values.expiry,
       cvc: values.cvc,
-      price: props.isPayForOrder ? 100 : Number(values.sum),
-      contests: props.contests || [],
-    });
+    };
+    if (props.isPayForOrder) {
+      props.sendRequest({
+        ...cardDetails,
+        price: 100,
+        contests: props.contests || [],
+      });
+    } else {
+      props.sendRequest({ ...cardDetails, sum: Number(values.sum) });
+    }
   };
 
   const { focusOnElement, isPayForOrder } = props;
@@ -38,7 +45,7 @@ const PayForm = (props) => {
           expiry: '',
           sum: '',
         }}
-        validationSchema={Schems.PaymentSchema}
+        validationSchema={isPayForOrder ? Schems.PaymentSchema : Schems.CashoutSchema}
         onSubmit={pay}
       >
         {({ values, errors, touched, isValid, dirty }) => {
@@ -56,7 +63,11 @@ const PayForm = (props) => {
                 />
               </div>
 
-              <Form id="myForm" className={styles.formContainer}>
+              <Form
+                id="myForm"
+                className={styles.formContainer}
+                autoComplete="off"
+              >
                 <div className={styles.bigInput}>
                   <span>Name</span>
                   <PayInput
@@ -84,7 +95,7 @@ const PayForm = (props) => {
                         notValid: styles.notValid,
                         error: styles.error,
                       }}
-                      type="text"
+                      type="number"
                       label="sum"
                     />
                   </div>
@@ -152,7 +163,7 @@ const PayForm = (props) => {
                   form="myForm"
                   className={styles.payButton}
                   type="submit"
-                  disabled={!isValid || !dirty || (!isPayForOrder && !sum)}
+                  disabled={!isValid || !dirty}
                 >
                   <span>{isPayForOrder ? 'Pay Now' : 'CashOut'}</span>
                 </button>

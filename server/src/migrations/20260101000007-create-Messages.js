@@ -10,7 +10,7 @@ module.exports = {
       sender: {
         type: Sequelize.INTEGER,
         allowNull: false,
-        references: { model: 'Users', key: 'id' }, // Ссылка на Users
+        references: { model: 'Users', key: 'id' }, 
       },
       body: {
         type: Sequelize.TEXT,
@@ -19,14 +19,14 @@ module.exports = {
       conversationId: {
         type: Sequelize.INTEGER,
         allowNull: false,
-        references: { model: 'Conversations', key: 'id' }, // Ссылка на Conversations
+        references: { model: 'Conversations', key: 'id' }, 
         onDelete: 'CASCADE',
       },
       createdAt: {
         allowNull: false,
         type: Sequelize.DATE,
         defaultValue: Sequelize.literal('CURRENT_TIMESTAMP'),
-        field: 'createdAt', //
+        field: 'createdAt', 
       },
     });
   },

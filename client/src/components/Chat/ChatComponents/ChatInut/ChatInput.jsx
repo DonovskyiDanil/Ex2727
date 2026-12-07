@@ -8,13 +8,14 @@ import FormInput from '../../../FormInput/FormInput';
 import Schems from '../../../../utils/validators/validationSchems';
 
 const ChatInput = (props) => {
-  const submitHandler = (values, { resetForm }) => {
-    props.sendMessage({
+  const submitHandler = async (values, { resetForm }) => {
+    const result = await props.sendMessage({
       messageBody: values.message,
-      recipient: props.interlocutor.id,
-      interlocutor: props.interlocutor,
+      interlocutorId: props.interlocutor.id,
     });
-    resetForm();
+    if (sendMessage.fulfilled.match(result)) {
+      resetForm();
+    }
   };
 
   return (

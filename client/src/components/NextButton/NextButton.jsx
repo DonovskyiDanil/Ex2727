@@ -2,12 +2,17 @@ import React from 'react';
 import styles from './NextButton.module.sass';
 
 const NextButton = props => {
-  const { submit } = props;
+  const { submit, disabled = false } = props;
 
   return (
-    <div onClick={submit} className={styles.buttonContainer}>
+    <button
+      type="button"
+      onClick={submit}
+      className={styles.buttonContainer}
+      disabled={disabled}
+    >
       <span>Next</span>
-    </div>
+    </button>
   );
 };
 

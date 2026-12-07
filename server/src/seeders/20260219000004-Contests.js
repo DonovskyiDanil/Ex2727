@@ -13,7 +13,7 @@ module.exports = {
         priority: 1,
         orderId: 'ORD-001',
         userId: 1,
-        createdAt: new Date(), // Это поле есть в модели
+        createdAt: new Date(), 
       },
       {
         id: 2,

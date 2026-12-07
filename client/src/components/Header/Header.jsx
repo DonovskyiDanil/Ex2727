@@ -6,11 +6,12 @@ import CONSTANTS from '../../constants';
 import { clearUserStore } from '../../store/slices/userSlice';
 import { getUser } from '../../store/slices/userSlice';
 import withRouter from '../../hocs/withRouter';
+import { clearAvatarFallback, getAvatarSrc, handleAvatarError } from '../../utils/avatar';
+import EventsBadge from '../EventsBadge/EventsBadge';
 
 class Header extends React.Component {
   componentDidMount() {
     const token = localStorage.getItem('accessToken');
-    // Only call getUser if we have a valid token and don't have user data yet
     if (token && token !== 'null' && token !== 'undefined' && !this.props.data) {
       this.props.getUser();
     }
@@ -32,12 +33,10 @@ class Header extends React.Component {
         <>
           <div className={styles.userInfo}>
             <img
-              src={
-                this.props.data.avatar === 'anon.png'
-                  ? CONSTANTS.ANONYM_IMAGE_PATH
-                  : `${CONSTANTS.publicURL}${this.props.data.avatar}`
-              }
+              src={getAvatarSrc(this.props.data.avatar)}
               alt="user"
+              onError={handleAvatarError}
+              onLoad={clearAvatarFallback}
             />
             <span>{`Hi, ${this.props.data.displayName}`}</span>
             <img
@@ -45,42 +44,56 @@ class Header extends React.Component {
               alt="menu"
             />
             <ul>
-              <li>
-                <Link to="/dashboard" style={{ textDecoration: 'none' }}>
-                  <span>View Dashboard</span>
-                </Link>
-              </li>
+              {this.props.data.role === CONSTANTS.MODERATOR ? (
+                <li>
+                  <Link to="/offersReview" style={{ textDecoration: 'none' }}>
+                    <span>Review Offers</span>
+                  </Link>
+                </li>
+              ) : (
+                <li>
+                  <Link to="/dashboard" style={{ textDecoration: 'none' }}>
+                    <span>View Dashboard</span>
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link to="/account" style={{ textDecoration: 'none' }}>
                   <span>My Account</span>
                 </Link>
               </li>
-              <li>
-                <Link
-                  to="http:/www.google.com"
-                  style={{ textDecoration: 'none' }}
-                >
-                  <span>Messages</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="http:/www.google.com"
-                  style={{ textDecoration: 'none' }}
-                >
-                  <span>Affiliate Dashboard</span>
-                </Link>
-              </li>
+              {this.props.data.role !== CONSTANTS.MODERATOR && (
+                <>
+                  <li>
+                    <Link
+                      to="http:/www.google.com"
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <span>Messages</span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="http:/www.google.com"
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <span>Affiliate Dashboard</span>
+                    </Link>
+                  </li>
+                </>
+              )}
               <li>
                 <span onClick={this.logOut}>Logout</span>
               </li>
             </ul>
           </div>
-          <img
-            src={`${CONSTANTS.STATIC_IMAGES_PATH}email.png`}
-            className={styles.emailIcon}
-            alt="email"
-          />
+          {this.props.data.role !== CONSTANTS.MODERATOR && (
+            <img
+              src={`${CONSTANTS.STATIC_IMAGES_PATH}email.png`}
+              className={styles.emailIcon}
+              alt="email"
+            />
+          )}
         </>
       );
     }
@@ -152,13 +165,19 @@ class Header extends React.Component {
                 </li>
                 <li>
                   <span>CONTESTS</span>
+                  {data?.role === CONSTANTS.CUSTOMER && <EventsBadge />}
                   <img
                     src={`${CONSTANTS.STATIC_IMAGES_PATH}menu-down.png`}
                     alt="menu"
                   />
                   <ul>
                     <li><Link to="/how-it-works" className={styles.navLink}>HOW IT WORKS</Link></li>
-                    <li><Link to="/events" className={styles.navLink}>EVENTS</Link></li>
+                    {data?.role === CONSTANTS.CUSTOMER && (
+                      <li>
+                        <Link to="/events" className={styles.navLink}>EVENTS</Link>
+                        <EventsBadge />
+                      </li>
+                    )}
                     <li><a href="http://www.google.com">PRICING</a></li>
                     <li><a href="http://www.google.com">AGENCY SERVICE</a></li>
                     <li><a href="http://www.google.com">ACTIVE CONTESTS</a></li>

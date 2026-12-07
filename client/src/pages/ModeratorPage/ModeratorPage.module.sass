@@ -1,60 +1,78 @@
 .mainContainer
-  background-color: #f4f7f6
+  background-color: #fff
   min-height: 100vh
   display: flex
   justify-content: center
-  padding: 40px 0
+  padding: 10px 0
 
 .contentContainer
-  width: 900px // Сузил контейнер для большего сходства с фото
+  width: 600px
+  max-width: calc(100% - 32px)
+  height: fit-content
+  box-sizing: border-box
+  padding: 12px
   background: white
-  padding: 30px
-  border-radius: 15px
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08)
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12)
 
 .header
   display: flex
   justify-content: flex-end
-  margin-bottom: 15px
+  margin-bottom: 10px
 
 .refreshBtn
-  padding: 4px 12px
+  padding: 3px 10px
   border: 1px solid #dcdcdc
-  border-radius: 8px
+  border-radius: 7px
   background: #fff
   color: #777
-  cursor: pointer
-  font-size: 13px
+  cursor: var(--black-hand-cursor)
+  font-size: 12px
+
+  &:disabled
+    cursor: wait
+    opacity: 0.6
 
 .offerCard
-  border: 1px solid #f2f2f2
-  border-radius: 20px
-  padding: 30px
-  margin-bottom: 25px
   display: grid
-  grid-template-columns: 1fr 1fr
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)
+  padding: 12px 20px
+  margin-bottom: 8px
   background-color: #fcfcfc
 
 .contestSection
+  min-width: 0
   grid-column: 1
-  line-height: 1.6
+  line-height: 1.4
   color: #444
+  font-size: 12px
+
+  p
+    margin: 0
+
   .sectionTitle
+    width: fit-content
+    margin: 0 0 2px
+    border-bottom: 1px solid #556080
     color: #556080
-    text-decoration: underline
-    margin-bottom: 8px
-    font-size: 15px
+    font-size: 12px
+    font-weight: 600
 
 .offerSection
+  min-width: 0
   grid-column: 2
   display: flex
   justify-content: center
   align-items: center
+  overflow-wrap: anywhere
+
   .offerText
     color: #6b89d6
-    font-size: 17px
+    font-size: 14px
+    text-align: center
+
   .offerLogo
-    max-height: 90px
+    max-width: 100%
+    max-height: 64px
     object-fit: contain
 
 .actionSection
@@ -62,15 +80,17 @@
   display: flex
   justify-content: center
   gap: 120px
-  margin-top: 25px
+  margin-top: 8px
 
 .approveBtn, .rejectBtn
-  padding: 12px 45px
-  border-radius: 10px
+  min-width: 62px
+  padding: 5px 12px
+  border-radius: 5px
   border: none
   color: #fff
+  font-size: 12px
   font-weight: 600
-  cursor: pointer
+  cursor: var(--black-hand-cursor)
   transition: opacity 0.2s
 
 .approveBtn
@@ -84,6 +104,49 @@
     opacity: 0.9
 
 .noOffers
-  text-align: center
-  color: #999
   padding: 40px 0
+  color: #999
+  text-align: center
+
+.message
+  margin: 12px 0
+  text-align: center
+
+.message
+  color: #b91c1c
+
+.pagination
+  display: flex
+  align-items: center
+  justify-content: center
+  gap: 16px
+  margin-top: 20px
+
+.pageBtn
+  padding: 8px 14px
+  border: 1px solid #dcdcdc
+  border-radius: 6px
+  background: #fff
+  cursor: var(--black-hand-cursor)
+
+  &:disabled
+    cursor: not-allowed
+    opacity: 0.5
+
+@media(max-width: 640px)
+  .contentContainer
+    width: calc(100% - 32px)
+
+  .offerCard
+    grid-template-columns: minmax(0, 1fr)
+    padding: 12px
+
+  .contestSection, .offerSection, .actionSection
+    grid-column: 1
+
+  .offerSection
+    margin-top: 10px
+
+  .actionSection
+    gap: 24px
+    margin-top: 12px

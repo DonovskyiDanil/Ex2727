@@ -2,13 +2,12 @@ import React from 'react';
 import CONSTANTS from '../../constants';
 import SelectInput from '../SelectInput/SelectInput';
 import FormInput from '../FormInput/FormInput';
-import ButtonGroup from '../ButtonGroup/ButtonGroup';
 import styles from '../ContestForm/ContestForm.module.sass';
 
 const OptionalSelects = props => {
   switch (props.contestType) {
     case CONSTANTS.NAME_CONTEST: {
-      return null; // Скрываем эти вопросы
+      return null; 
     }
     case CONSTANTS.LOGO_CONTEST: {
       return (

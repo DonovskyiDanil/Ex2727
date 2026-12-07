@@ -97,6 +97,12 @@ export default {
         value => value && value.trim().length >= 1
       )
       .required('target customers required'),
+    domainQuestion: yup.string().oneOf([
+      'yes_variations',
+      'yes_exact',
+      'no_domain',
+      '',
+    ]),
     styleName: yup.string().min(1),
     typeOfName: yup.string().min(1),
     typeOfTagline: yup.string().min(1),

@@ -32,7 +32,7 @@ module.exports.createWhereForAllContests = (
 };
 
 function getPredicateTypes (index) {
-  return { [ db.Sequelize.Op.or ]: [types[ index ].split(',')] };
+  return { [ db.Sequelize.Op.in ]: types[ index ].split(',') };
 }
 
 const types = [

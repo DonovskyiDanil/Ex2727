@@ -8,6 +8,7 @@ import {
 } from '../../../../store/slices/chatSlice';
 import styles from './ChatHeader.module.sass';
 import CONSTANTS from '../../../../constants';
+import { clearAvatarFallback, getAvatarSrc, handleAvatarError } from '../../../../utils/avatar';
 
 const ChatHeader = (props) => {
   const changeFavorite = (data, event) => {
@@ -20,18 +21,10 @@ const ChatHeader = (props) => {
     event.stopPropagation();
   };
 
-  const isFavorite = (chatData, userId) => {
-    const { favoriteList, participants } = chatData;
-    return favoriteList[participants.indexOf(userId)];
-  };
-
-  const isBlocked = (chatData, userId) => {
-    const { participants, blackList } = chatData;
-    return blackList[participants.indexOf(userId)];
-  };
-
-  const { avatar, firstName } = props.interlocutor;
-  const { backToDialogList, chatData, userId } = props;
+  const { interlocutor, backToDialogList, chatData } = props;
+  const { avatar, firstName } = interlocutor || {};
+  const isFavorite = !!(chatData && chatData.favoriteList);
+  const isBlocked = !!(chatData && chatData.blackList);
   return (
     <div className={styles.chatHeader}>
       <div
@@ -46,12 +39,10 @@ const ChatHeader = (props) => {
       <div className={styles.infoContainer}>
         <div>
           <img
-            src={
-              avatar === 'anon.png'
-                ? CONSTANTS.ANONYM_IMAGE_PATH
-                : `${CONSTANTS.publicURL}${avatar}`
-            }
+            src={getAvatarSrc(avatar)}
             alt="user"
+            onError={handleAvatarError}
+            onLoad={clearAvatarFallback}
           />
           <span>{firstName}</span>
         </div>
@@ -61,30 +52,30 @@ const ChatHeader = (props) => {
               onClick={(event) =>
                 changeFavorite(
                   {
-                    participants: chatData.participants,
-                    favoriteFlag: !isFavorite(chatData, userId),
+                    interlocutorId: interlocutor.id,
+                    favoriteFlag: !isFavorite,
                   },
                   event
                 )
               }
               className={classNames({
-                'far fa-heart': !isFavorite(chatData, userId),
-                'fas fa-heart': isFavorite(chatData, userId),
+                'far fa-heart': !isFavorite,
+                'fas fa-heart': isFavorite,
               })}
             />
             <i
               onClick={(event) =>
                 changeBlackList(
                   {
-                    participants: chatData.participants,
-                    blackListFlag: !isBlocked(chatData, userId),
+                    interlocutorId: interlocutor.id,
+                    blackListFlag: !isBlocked,
                   },
                   event
                 )
               }
               className={classNames({
-                'fas fa-user-lock': !isBlocked(chatData, userId),
-                'fas fa-unlock': isBlocked(chatData, userId),
+                'fas fa-user-lock': !isBlocked,
+                'fas fa-unlock': isBlocked,
               })}
             />
           </div>

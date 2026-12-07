@@ -19,7 +19,7 @@
   },
   "production": {
     "username": "postgres",
-    "password": "admin",
+    "password": "",
     "database": "squad-help-prod",
     "host": "localhost",
     "dialect": "postgres",

@@ -9,7 +9,7 @@ module.exports = (sequelize, DataTypes) => {
     userId: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      field: 'userId', // Соответствие "userId" в SQL
+      field: 'userId',
       references: {
         model: 'Users',
         key: 'id',
@@ -18,7 +18,7 @@ module.exports = (sequelize, DataTypes) => {
     contestId: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      field: 'contestId', // Соответствие "contestId" в SQL
+      field: 'contestId', 
       references: {
         model: 'Contests',
         key: 'id',
@@ -31,29 +31,24 @@ module.exports = (sequelize, DataTypes) => {
     fileName: {
       type: DataTypes.STRING,
       allowNull: true,
-      field: 'fileName', //
+      field: 'fileName', 
     },
     originalFileName: {
       type: DataTypes.STRING,
       allowNull: true,
-      field: 'originalFileName', //
+      field: 'originalFileName', 
     },
     status: {
-      // В SQL это character varying, поэтому используем STRING
       type: DataTypes.STRING,
       allowNull: false,
       defaultValue: 'pending',
     },
   },
   {
-    tableName: 'Offers', // Строго как в pgAdmin
+    tableName: 'Offers', 
     timestamps: false,
   });
 
-  Offer.associate = function (models) {
-    Offer.belongsTo(models.User, { foreignKey: 'userId', targetKey: 'id' });
-    Offer.belongsTo(models.Contest, { foreignKey: 'contestId', targetKey: 'id' });
-  };
 
   return Offer;
 };

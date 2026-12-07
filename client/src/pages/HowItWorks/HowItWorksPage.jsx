@@ -1,30 +1,51 @@
-import React from 'react';
-import Container from '../../components/Container/Container';
-import Hero from '../../components/Hero/Hero';
-import Ways from '../../components/Ways/Ways';
-import HowItWorks from '../../components/HowItWorks/HowItWorks';
-import FAQ from '../../components/FAQ/FAQ';
-import SearchSection from '../../components/SearchSection/SearchSection';
-import AtomHeader from '../../components/Header/AtomHeader';
-import AtomFooter from '../../components/Footer/AtomFooter';
+import React, { useState } from 'react';
+import PromoBanner from './components/PromoBanner';
+import SiteHeader from './components/SiteHeader';
+import HeroSection from './components/HeroSection';
+import WaysAndContests from './components/WaysAndContests';
+import FaqSection from './components/FaqSection';
+import DomainSearchSection from './components/DomainSearchSection';
+import SiteFooter from './components/SiteFooter';
+import FloatingWidgets from './components/FloatingWidgets';
+import styles from './HowItWorksPage.module.sass';
 
 const HowItWorksPage = () => {
+  const [headerSearch, setHeaderSearch] = useState('');
+  const [domainSearch, setDomainSearch] = useState('');
+  const [isChatOpen, setIsChatOpen] = useState(false);
+  const [activeFaqTab, setActiveFaqTab] = useState('start-project');
+
   return (
-    <>
-      <AtomHeader />
-      <div>
-        <Container>
-          <Hero />
-        </Container>
-        <Ways />
-        <Container>
-          <HowItWorks />
-        </Container>
-        <FAQ />
-        <SearchSection />
-      </div>
-      <AtomFooter />
-    </>
+    <div className={styles.pageWrapper}>
+      <PromoBanner />
+
+      <SiteHeader
+        headerSearch={headerSearch}
+        onHeaderSearchChange={setHeaderSearch}
+        onSearchSubmit={setDomainSearch}
+        onOpenChat={() => setIsChatOpen(true)}
+      />
+
+      <main>
+        <HeroSection />
+        <WaysAndContests
+          onSelectManagedTab={() => setActiveFaqTab('guided-service')}
+        />
+        <FaqSection activeTab={activeFaqTab} onChangeTab={setActiveFaqTab} />
+        <DomainSearchSection
+          domainSearch={domainSearch}
+          onDomainSearchChange={setDomainSearch}
+          onSearchSubmit={setHeaderSearch}
+        />
+      </main>
+
+      <SiteFooter />
+      <FloatingWidgets
+        isChatOpen={isChatOpen}
+        onToggleChat={() => setIsChatOpen(true)}
+        onCloseChat={() => setIsChatOpen(false)}
+      />
+    </div>
   );
 };
 

@@ -1,7 +1,6 @@
 const { Offers, User } = require('../models');
 const emailService = require('../utils/emailService');
 
-// Метод для отримання оферів модератором
 module.exports.getOffersForModerator = async (req, res, next) => {
   try {
     const { limit, offset } = req.query;
@@ -17,10 +16,9 @@ module.exports.getOffersForModerator = async (req, res, next) => {
   }
 };
 
-// Метод для зміни статусу (Approve/Reject)
 module.exports.changeOfferStatus = async (req, res, next) => {
   try {
-    const { offerId, command } = req.body;
+    const { offerId, command, reason } = req.body;
     const status = command === 'approve' ? 'approved' : 'rejected';
 
     const [updatedCount, [updatedOffer]] = await Offers.update(
@@ -30,11 +28,24 @@ module.exports.changeOfferStatus = async (req, res, next) => {
 
     if (updatedCount > 0) {
       const creative = await User.findByPk(updatedOffer.userId);
-      // Відправка email (Завдання 12)
-      await emailService.sendNotification(creative.email, status);
+
+      try {
+        await emailService.sendNotification(
+          creative?.email,
+          status,
+          {
+            offerId: updatedOffer.id,
+            offerTitle: updatedOffer.text || updatedOffer.fileName,
+            reason: status === 'rejected' ? reason : undefined,
+          },
+        );
+      } catch (mailError) {
+        console.error('Failed to send offer notification email:', mailError);
+      }
+
       res.send(updatedOffer);
     } else {
-      res.status(404).send('Офер не знайдено');
+      res.status(404).send('Offer not found');
     }
   } catch (err) {
     next(err);

@@ -3,15 +3,20 @@ const BankDeclineError = require('../../errors/BankDeclineError');
 const { Sequelize } = require('sequelize');
 
 module.exports.updateBankBalance = async ({ number, cvc, expiry, price }, transaction) => {
-  if (!number || !cvc || !expiry || price === undefined) {
+  const amount = Number(price);
+  if (!number || !cvc || !expiry || !Number.isFinite(amount) || amount === 0) {
     throw new Error('Недостаточно данных для обновления баланса');
   }
 
-  // Обновляем баланс безопасно через Sequelize.literal
+  const where = { cardNumber: number, cvc, expiry };
+  if (amount < 0) {
+    where.balance = { [Sequelize.Op.gte]: Math.abs(amount) };
+  }
+
   const [updatedCount, updatedRows] = await db.Banks.update(
-    { balance: Sequelize.literal(`balance + ${Number(price)}`) },
+    { balance: Sequelize.literal(`balance + ${amount.toFixed(2)}`) },
     {
-      where: { cardNumber: number, cvc, expiry },
+      where,
       returning: true,
       transaction,
     },
@@ -21,5 +26,5 @@ module.exports.updateBankBalance = async ({ number, cvc, expiry, price }, transa
     throw new BankDeclineError('Bank decline transaction');
   }
 
-  return updatedRows[0]; // возвращаем обновленную запись
+  return updatedRows[0]; 
 };

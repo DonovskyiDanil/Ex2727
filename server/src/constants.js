@@ -1,13 +1,25 @@
+const jwtSecret = process.env.JWT_SECRET || (
+  process.env.NODE_ENV === 'production'
+    ? ''
+    : 'local-development-only-secret'
+);
+
+if (!jwtSecret) {
+  throw new Error('JWT_SECRET must be set outside development');
+}
+
 module.exports = {
-  JWT_SECRET: 'asdasdasd4as5d4as8d7a8sd4as65d4a8sd7asd4as56d4',
+  JWT_SECRET: jwtSecret,
   ACCESS_TOKEN_TIME: 60 * 60,
   SALT_ROUNDS: 5,
-  SQUADHELP_BANK_NUMBER: '4564654564564564',
+  SQUADHELP_BANK_NUMBER: process.env.SQUADHELP_BANK_NUMBER || '4564654564564564',
   SQUADHELP_BANK_NAME: 'SquadHelp',
-  SQUADHELP_BANK_CVC: '453',
-  SQUADHELP_BANK_EXPIRY: '11/26',
+  SQUADHELP_BANK_CVC: process.env.SQUADHELP_BANK_CVC || '453',
+  SQUADHELP_BANK_EXPIRY: process.env.SQUADHELP_BANK_EXPIRY || '11/29',
   CUSTOMER: 'customer',
   CREATOR: 'creator',
+  ADMIN: 'admin',
+  MODERATOR: 'moderator',
   CREATOR_ENTRIES: 'creator_entries',
   CONTEST_STATUS_ACTIVE: 'active',
   CONTEST_STATUS_FINISHED: 'finished',

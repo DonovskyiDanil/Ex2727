@@ -6,6 +6,9 @@
 
 set -e
 
+SCRIPT_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
+cd "$SCRIPT_DIR"
+
 REQUIRED_DOCKER_VERSION="23.0.1"
 COMPOSE_FILE="docker-compose-dev.yaml"
 SERVER_SERVICE="server-dev"
@@ -44,22 +47,45 @@ started_at=$(date +"%s")
 check_docker_version
 
 echo "-----> Building and starting containers"
-docker compose --file "$COMPOSE_FILE" up -d --build
+docker compose --file "$COMPOSE_FILE" up -d --build --renew-anon-volumes
 
-echo "-----> Waiting for server to be ready..."
-sleep 10
+echo "-----> Waiting for API to be ready..."
+for attempt in $(seq 1 30); do
+  if [ "$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:5001/health || true)" = "200" ]; then
+    break
+  fi
+  if [ "$attempt" -eq 30 ]; then
+    echo "Error: API did not become ready. Check container logs."
+    docker compose --file "$COMPOSE_FILE" logs "$SERVER_SERVICE"
+    exit 1
+  fi
+  sleep 2
+done
 
 echo "-----> Running application migrations"
-docker compose --file "$COMPOSE_FILE" exec -T "$SERVER_SERVICE" npx sequelize-cli db:migrate
+docker compose --file "$COMPOSE_FILE" exec -T server-dev npx sequelize-cli db:migrate
 
 echo "-----> Running application seeds"
-docker compose --file "$COMPOSE_FILE" exec -T "$SERVER_SERVICE" npx sequelize-cli db:seed:all
+docker compose --file "$COMPOSE_FILE" exec -T server-dev npx sequelize-cli db:seed:all
 echo "<----- Seeds created"
+
+echo "-----> Waiting for frontend to be ready..."
+for attempt in $(seq 1 30); do
+  if [ "$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:3000/ || true)" = "200" ]; then
+    break
+  fi
+  if [ "$attempt" -eq 30 ]; then
+    echo "Error: frontend did not become ready. Check container logs."
+    docker compose --file "$COMPOSE_FILE" logs front-react
+    exit 1
+  fi
+  sleep 2
+done
 
 ended_at=$(date +"%s")
 minutes=$(((ended_at - started_at) / 60))
 seconds=$(((ended_at - started_at) % 60))
 
 echo "-----> Done in ${minutes}m${seconds}s"
-echo "       Application: frontend http://localhost:5000, API http://localhost:3000"
+echo "       Application: frontend http://localhost:3000, API http://localhost:5001"
 echo "       View logs: docker compose --file $COMPOSE_FILE logs -f"

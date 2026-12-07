@@ -1,0 +1,322 @@
+[
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1775439674767
+  },
+  {
+    "message": "Offer not found",
+    "code": 500,
+    "time": 1775440775350
+  },
+  {
+    "message": "Offer not found",
+    "code": 500,
+    "time": 1775441015485
+  },
+  {
+    "message": "undefined is not iterable (cannot read property Symbol(Symbol.iterator))",
+    "code": 500,
+    "time": 1775446064063
+  },
+  {
+    "message": "Cannot read properties of undefined (reading 'findAll')",
+    "code": 500,
+    "time": 1775446073842
+  },
+  {
+    "message": "Cannot read properties of undefined (reading 'findAll')",
+    "code": 500,
+    "time": 1775446112158
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1775510545081
+  },
+  {
+    "message": "Validation error",
+    "code": 500,
+    "time": 1775511558177
+  },
+  {
+    "message": "Offer not found or already has the same status",
+    "code": 500,
+    "time": 1775515309430
+  },
+  {
+    "message": "Cannot change offer status from pending to undefined",
+    "code": 500,
+    "time": 1775515650194
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1777480282847
+  },
+  {
+    "message": "Bank decline transaction",
+    "code": 403,
+    "time": 1777480479510
+  },
+  {
+    "message": "Bank decline transaction",
+    "code": 403,
+    "time": 1777480902323
+  },
+  {
+    "message": "Недостаточно данных для обновления баланса",
+    "code": 500,
+    "time": 1777481201756
+  },
+  {
+    "message": "Bank decline transaction",
+    "code": 403,
+    "time": 1777481358482
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1777490976402
+  },
+  {
+    "message": "Cannot read properties of undefined (reading 'findOne')",
+    "code": 500,
+    "time": 1777495046373
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1779046089159
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1780250236902
+  },
+  {
+    "message": "Validation error",
+    "code": 500,
+    "time": 1781811111745
+  },
+  {
+    "message": "Validation error",
+    "code": 500,
+    "time": 1781811368800
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1782073842337
+  },
+  {
+    "message": "Invalid email or password",
+    "code": 401,
+    "time": 1794921702945
+  },
+  {
+    "message": "Unable to complete registration. Please review your details and try again.",
+    "code": 409,
+    "time": 1794921853495
+  },
+  {
+    "message": "Not allowed",
+    "code": 423,
+    "time": 1794922472152
+  },
+  {
+    "message": "Not allowed",
+    "code": 423,
+    "time": 1794922669565
+  },
+  {
+    "message": "Offer cannot be changed",
+    "code": 423,
+    "time": 1794922669584
+  },
+  {
+    "message": "Ця дія дозволена лише для модераторів!",
+    "code": 423,
+    "time": 1794922669622
+  },
+  {
+    "message": "Invalid registration details",
+    "code": 400,
+    "time": 1794922669628
+  },
+  {
+    "message": "Invalid email or password",
+    "code": 401,
+    "time": 1794922864671
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1794925441787
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1794927027914
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1794927027945
+  },
+  {
+    "message": "need token",
+    "code": 401,
+    "time": 1794929007443
+  },
+  {
+    "message": "Error fetching offers",
+    "code": 500,
+    "time": 1794929146633
+  },
+  {
+    "message": "Moderators can only access offer moderation",
+    "code": 423,
+    "time": 1794929200993
+  },
+  {
+    "message": "Moderators can only access offer moderation",
+    "code": 403,
+    "time": 1794929272615
+  },
+  {
+    "message": "need token",
+    "code": 401,
+    "time": 1794929272629
+  },
+  {
+    "message": "invalid signature",
+    "code": 401,
+    "time": 1794929530353
+  },
+  {
+    "message": "Moderators can only access offer moderation",
+    "code": 403,
+    "time": 1794929546782
+  },
+  {
+    "message": "Moderators can only access offer moderation",
+    "code": 403,
+    "time": 1794930191075
+  },
+  {
+    "message": "need token",
+    "code": 401,
+    "time": 1794930191109
+  },
+  {
+    "message": "Invalid contest status",
+    "code": 400,
+    "time": 1794930414338
+  },
+  {
+    "message": "Moderators can only access offer moderation",
+    "code": 403,
+    "time": 1794930414670
+  },
+  {
+    "message": "Moderators can only access offer moderation",
+    "code": 403,
+    "time": 1794930458356
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1795003832857
+  },
+  {
+    "message": "invalid signature",
+    "code": 401,
+    "time": 1795004967718
+  },
+  {
+    "message": "invalid token",
+    "code": 401,
+    "time": 1795005080357
+  },
+  {
+    "message": "invalid token",
+    "code": 401,
+    "time": 1795005080376
+  },
+  {
+    "message": "invalid token",
+    "code": 401,
+    "time": 1795005080392
+  },
+  {
+    "message": "Contest not found or you are not its owner",
+    "code": 403,
+    "time": 1795005580986
+  },
+  {
+    "message": "Moderators can only access offer moderation and their own profile",
+    "code": 403,
+    "time": 1795005581130
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1795010350813
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1795010679758
+  },
+  {
+    "message": "invalid token",
+    "code": 401,
+    "time": 1795014587088
+  },
+  {
+    "message": "invalid token",
+    "code": 401,
+    "time": 1795014606963
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1795016976823
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1795019531088
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1795026931958
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1795198283375
+  },
+  {
+    "message": "Invalid email or password",
+    "code": 401,
+    "time": 1795202105725
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1795209261455
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1795213272142
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1795216977360
+  }
+]

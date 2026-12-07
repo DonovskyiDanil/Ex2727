@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useId, useState } from 'react';
 import classNames from 'classnames';
 import { useField } from 'formik';
 import styles from './ImageUpload.module.sass';
@@ -7,37 +7,55 @@ const ImageUpload = props => {
   const [field, meta, helpers] = useField(props.name);
   const { uploadContainer, inputContainer, imgStyle } = props.classes;
   const fileInputRef = useRef(null);
-  const previewRef = useRef(null);
+  const inputId = useId();
+  const [preview, setPreview] = useState(null);
+  const [previewError, setPreviewError] = useState('');
+
+  const rejectSelectedFile = message => {
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+    helpers.setValue(null);
+    setPreview(null);
+    setPreviewError(message);
+  };
 
   const onChange = e => {
     const file = e.target.files[0];
-    const imageType = /image.*/;
-    
+
     if (!file) {
       return;
     }
 
-    if (!file.type.match(imageType)) {
-      // Clear the input if file type is invalid
+    const supportedTypes = new Set([
+      'image/jpeg',
+      'image/png',
+      'image/gif',
+      'image/webp',
+    ]);
+    if (!supportedTypes.has(file.type)) {
       e.target.value = '';
       helpers.setValue(null);
-      if (previewRef.current) {
-        previewRef.current.src = '';
-      }
+      setPreview(null);
+      setPreviewError('Choose a PNG, JPEG, GIF, or WEBP image.');
       return;
     }
 
-    // Set the file value in Formik
+    setPreviewError('');
     helpers.setValue(file);
-    
-    // Preview the image
-    if (file && previewRef.current) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        previewRef.current.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setPreview(reader.result);
+      } else {
+        rejectSelectedFile('The selected image could not be previewed.');
+      }
+    };
+    reader.onerror = () => {
+      rejectSelectedFile('The selected image could not be read. Choose another file.');
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleClear = () => {
@@ -45,43 +63,51 @@ const ImageUpload = props => {
       fileInputRef.current.value = '';
     }
     helpers.setValue(null);
-    if (previewRef.current) {
-      previewRef.current.src = '';
-    }
+    setPreview(null);
+    setPreviewError('');
   };
-
-  // Clear preview when field value is cleared externally
   useEffect(() => {
-    if (!field.value && previewRef.current) {
-      previewRef.current.src = '';
+    if (!field.value) {
+      setPreview(null);
     }
   }, [field.value]);
 
   return (
     <div className={uploadContainer}>
       <div className={inputContainer}>
-        <span>Support only images (*.png, *.gif, *.jpeg)</span>
+        <span>Supported images: PNG, JPEG, GIF, WEBP (up to 5 MB)</span>
         <input
           ref={fileInputRef}
-          id="fileInput"
+          id={inputId}
           name={field.name}
           type="file"
-          accept="image/*"
+          accept="image/png,image/jpeg,image/gif,image/webp"
           onChange={onChange}
         />
-        <label htmlFor="fileInput">Choose file</label>
+        <label htmlFor={inputId}>Choose file</label>
         {field.value && (
           <button type="button" onClick={handleClear} className={styles.clearButton}>
             Clear
           </button>
         )}
       </div>
-      <img
-        ref={previewRef}
-        id="imagePreview"
-        className={classNames({ [imgStyle]: !!field.value })}
-        alt="user preview"
-      />
+
+      {preview && (
+        <img
+          id="imagePreview"
+          src={preview}
+          className={classNames(imgStyle)}
+          alt="Selected image preview"
+          onError={() => {
+            rejectSelectedFile('The selected file is not a valid image. Choose another file.');
+          }}
+        />
+      )}
+      {previewError && (
+        <div className={styles.error} role="alert">
+          {previewError}
+        </div>
+      )}
       {meta.touched && meta.error && (
         <div className={styles.error}>{meta.error}</div>
       )}

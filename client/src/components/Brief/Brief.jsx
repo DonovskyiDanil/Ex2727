@@ -14,8 +14,19 @@ import Error from '../Error/Error';
 const Brief = (props) => {
   const setNewContestData = (values) => {
     const data = new FormData();
-    Object.keys(values).forEach((key) => {
-      if (key !== 'file' && values[key]) data.append(key, values[key]);
+    const normalizedValues = { ...values };
+    if (normalizedValues.ventureType) {
+      normalizedValues.nameVenture = normalizedValues.ventureType;
+      delete normalizedValues.ventureType;
+    }
+    if (normalizedValues.designStyle) {
+      normalizedValues.styleName = normalizedValues.designStyle;
+      delete normalizedValues.designStyle;
+    }
+    Object.keys(normalizedValues).forEach((key) => {
+      if (key !== 'file' && normalizedValues[key]) {
+        data.append(key, normalizedValues[key]);
+      }
     });
     if (values.file instanceof File) {
       data.append('file', values.file);
@@ -35,6 +46,7 @@ const Brief = (props) => {
       brandStyle,
       typeOfName,
       typeOfTagline,
+      domainQuestion,
       originalFileName,
       contestType,
     } = props.contestData;
@@ -48,6 +60,7 @@ const Brief = (props) => {
       brandStyle,
       typeOfName,
       typeOfTagline,
+      domainQuestion,
       originalFileName,
       contestType,
     };
@@ -56,6 +69,14 @@ const Brief = (props) => {
       if (data[key]) {
         if (key === 'originalFileName') {
           defaultData.file = { name: data[key] };
+        } else if (key === 'nameVenture') {
+          if (data.contestType === 'logo') {
+            defaultData.nameVenture = data[key];
+          } else {
+            defaultData.ventureType = data[key];
+          }
+        } else if (key === 'styleName') {
+          defaultData.designStyle = data[key];
         } else {
           defaultData[key] = data[key];
         }

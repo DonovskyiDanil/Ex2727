@@ -10,18 +10,18 @@ module.exports = {
       favoriteList: {
         type: Sequelize.BOOLEAN,
         defaultValue: false,
-        field: 'favoriteList', // Соответствие кавычкам в pgAdmin
+        field: 'favoriteList', 
       },
       blackList: {
         type: Sequelize.BOOLEAN,
         defaultValue: false,
-        field: 'blackList', //
+        field: 'blackList', 
       },
       createdAt: {
         allowNull: false,
         type: Sequelize.DATE,
         defaultValue: Sequelize.literal('CURRENT_TIMESTAMP'),
-        field: 'createdAt', //
+        field: 'createdAt', 
       },
     });
   },

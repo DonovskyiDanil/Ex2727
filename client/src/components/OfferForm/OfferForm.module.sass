@@ -26,7 +26,7 @@
       font-size: 16px
       text-align: center
       outline: none
-      cursor: pointer
+      cursor: var(--black-hand-cursor)
       padding: 6px 12px
       @media(max-width: 500px)
         margin-left: 0
@@ -73,9 +73,10 @@
 
       .imgStyle
         display: block
-        width: 120px
-        height: 120px
+        max-width: min(100%, 300px)
+        max-height: 240px
         align-self: center
+        object-fit: contain
 
       .uploadInputContainer
         display: flex
@@ -102,7 +103,7 @@
           background-color: #455a89
           border-radius: 4px
           align-self: flex-end
-          cursor: pointer
+          cursor: var(--black-hand-cursor)
 
           &:hover
             color: white

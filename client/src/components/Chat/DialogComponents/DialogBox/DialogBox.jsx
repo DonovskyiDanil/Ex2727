@@ -2,6 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import styles from './DialogBox.module.sass';
 import CONSTANTS from '../../../../constants';
+import { clearAvatarFallback, getAvatarSrc, handleAvatarError } from '../../../../utils/avatar';
 
 const DialogBox = props => {
   const {
@@ -15,16 +16,9 @@ const DialogBox = props => {
     chatMode,
     interlocutor,
   } = props;
-  const {
-    favoriteList,
-    participants,
-    blackList,
-    _id,
-    text,
-    createAt,
-  } = chatPreview;
-  const isFavorite = favoriteList[participants.indexOf(userId)];
-  const isBlocked = blackList[participants.indexOf(userId)];
+  const { favoriteList, blackList, id, text, createdAt } = chatPreview;
+  const isFavorite = !!favoriteList;
+  const isBlocked = !!blackList;
   return (
     <div
       className={styles.previewChatBox}
@@ -32,8 +26,7 @@ const DialogBox = props => {
         goToExpandedDialog({
           interlocutor,
           conversationData: {
-            participants,
-            _id,
+            id,
             blackList,
             favoriteList,
           },
@@ -41,12 +34,10 @@ const DialogBox = props => {
       }
     >
       <img
-        src={
-          interlocutor.avatar === 'anon.png'
-            ? CONSTANTS.ANONYM_IMAGE_PATH
-            : `${CONSTANTS.publicURL}${interlocutor.avatar}`
-        }
+        src={getAvatarSrc(interlocutor?.avatar)}
         alt='user'
+        onError={handleAvatarError}
+        onLoad={clearAvatarFallback}
       />
       <div className={styles.infoContainer}>
         <div className={styles.interlocutorInfo}>
@@ -56,12 +47,12 @@ const DialogBox = props => {
           <span className={styles.interlocutorMessage}>{text}</span>
         </div>
         <div className={styles.buttonsContainer}>
-          <span className={styles.time}>{getTimeStr(createAt)}</span>
+          <span className={styles.time}>{getTimeStr(createdAt)}</span>
           <i
             onClick={event =>
               changeFavorite(
                 {
-                  participants,
+                  interlocutorId: interlocutor.id,
                   favoriteFlag: !isFavorite,
                 },
                 event
@@ -76,7 +67,7 @@ const DialogBox = props => {
             onClick={event =>
               changeBlackList(
                 {
-                  participants,
+                  interlocutorId: interlocutor.id,
                   blackListFlag: !isBlocked,
                 },
                 event
@@ -88,7 +79,7 @@ const DialogBox = props => {
             })}
           />
           <i
-            onClick={event => catalogOperation(event, _id)}
+            onClick={event => catalogOperation(event, id)}
             className={classNames({
               'far fa-plus-square':
                 chatMode !== CONSTANTS.CATALOG_PREVIEW_CHAT_MODE,

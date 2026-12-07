@@ -5,7 +5,7 @@ module.exports = {
     const hashedPassword = await bcrypt.hash('pass123', 10);
     
     const users = [
-      // Группа 1: Базовые пользователи
+
       { id: 1, firstName: 'Danyl', lastName: 'Donovskyi', displayName: 'Donovskyi', email: 'qwerty!@gmail.com', role: 'customer', balance: 0, rating: 0 },
       { id: 2, firstName: 'Second', lastName: 'User', displayName: 'User2', email: 'user2@test.com', role: 'customer', balance: 500, rating: 0 },
       { id: 3, firstName: 'Petr', lastName: 'Petrov', displayName: 'Petya', email: 'petr@test.com', role: 'customer', balance: 50, rating: 0 },
@@ -14,7 +14,7 @@ module.exports = {
       { id: 6, firstName: 'Ivan', lastName: 'Ivanov', displayName: 'Ivan', email: 'ivan@test.com', role: 'customer', balance: 0, rating: 0 },
       { id: 7, firstName: 'Alex', lastName: 'Mod', displayName: 'Moder-1', email: 'mod@test.com', role: 'moderator', balance: 0, rating: 0 },
       
-      // Группа 2: Админы (8 - 46)
+
       { id: 8, firstName: 'Admin_1', lastName: 'Test', displayName: 'admin1', email: 'admin1@test.com', role: 'admin', balance: 0, rating: 0 },
       { id: 9, firstName: 'Admin_2', lastName: 'Test', displayName: 'admin2', email: 'admin2@test.com', role: 'admin', balance: 0, rating: 0 },
       { id: 10, firstName: 'Admin_3', lastName: 'Test', displayName: 'admin3', email: 'admin3@test.com', role: 'admin', balance: 0, rating: 0 },
@@ -55,7 +55,7 @@ module.exports = {
       { id: 45, firstName: 'Admin_38', lastName: 'Test', displayName: 'admin38', email: 'admin38@test.com', role: 'admin', balance: 0, rating: 0 },
       { id: 46, firstName: 'Admin_39', lastName: 'Test', displayName: 'admin39', email: 'admin39@test.com', role: 'admin', balance: 0, rating: 0 },
 
-      // Группа 3: Покупатели (47 - 76)
+
       { id: 47, firstName: 'Customer_1', lastName: 'User', displayName: 'cust1', email: 'customer1@test.com', role: 'customer', balance: 500, rating: 0 },
       { id: 48, firstName: 'Customer_2', lastName: 'User', displayName: 'cust2', email: 'customer2@test.com', role: 'customer', balance: 500, rating: 0 },
       { id: 49, firstName: 'Customer_3', lastName: 'User', displayName: 'cust3', email: 'customer3@test.com', role: 'customer', balance: 500, rating: 0 },
@@ -87,7 +87,7 @@ module.exports = {
       { id: 75, firstName: 'Customer_29', lastName: 'User', displayName: 'cust29', email: 'customer29@test.com', role: 'customer', balance: 500, rating: 0 },
       { id: 76, firstName: 'Customer_30', lastName: 'User', displayName: 'cust30', email: 'customer30@test.com', role: 'customer', balance: 500, rating: 0 },
 
-      // Группа 4: Прочие креаторы (77 - 95)
+
       { id: 77, firstName: 'Creator_1', lastName: 'Worker', displayName: 'work1', email: 'work1@test.com', role: 'creator', balance: 0, rating: 0 },
       { id: 78, firstName: 'Creator_2', lastName: 'Worker', displayName: 'work2', email: 'work2@test.com', role: 'creator', balance: 0, rating: 0 },
       { id: 79, firstName: 'Creator_3', lastName: 'Worker', displayName: 'work3', email: 'work3@test.com', role: 'creator', balance: 0, rating: 0 },
@@ -108,14 +108,14 @@ module.exports = {
       { id: 94, firstName: 'Creator_18', lastName: 'Worker', displayName: 'work18', email: 'work18@test.com', role: 'creator', balance: 0, rating: 0 },
       { id: 95, firstName: 'Creator_19', lastName: 'Worker', displayName: 'work19', email: 'work19@test.com', role: 'creator', balance: 0, rating: 0 },
 
-      // Группа 5: Креаторы с рейтингом
+
       { id: 96, firstName: 'Danylo', lastName: 'Work', displayName: 'DanyaW', email: 'danya_unique@test.com', role: 'creator', balance: 0, rating: 4.7 },
       { id: 97, firstName: 'Olena', lastName: 'Pro', displayName: 'Olenka', email: 'olena_unique@test.com', role: 'creator', balance: 0, rating: 4.6 },
       { id: 98, firstName: 'Ihor', lastName: 'Master', displayName: 'MasterIt', email: 'ihor_unique@test.com', role: 'creator', balance: 0, rating: 4.5 },
       { id: 99, firstName: 'Anna', lastName: 'Artist', displayName: 'Anyuta', email: 'anna_unique@test.com', role: 'creator', balance: 0, rating: 4.4 }
     ];
 
-    // Убираем createdAt и updatedAt, так как их нет в твоей таблице
+
     const finalUsers = users.map(user => ({ 
       ...user,
       password: hashedPassword,
@@ -124,7 +124,7 @@ module.exports = {
 
     await queryInterface.bulkInsert('Users', finalUsers);
 
-    // Синхронизация счетчика ID
+
     await queryInterface.sequelize.query(
       `SELECT setval('"Users_id_seq"', (SELECT MAX(id) FROM "Users"))`
     );

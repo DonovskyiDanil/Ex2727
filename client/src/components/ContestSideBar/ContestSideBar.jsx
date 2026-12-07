@@ -3,6 +3,7 @@ import { connect } from 'react-redux';
 import moment from 'moment';
 import styles from './ContestSideBar.module.sass';
 import CONSTANTS from '../../constants';
+import { clearAvatarFallback, getAvatarSrc, handleAvatarError } from '../../utils/avatar';
 
 const ContestSideBar = props => {
   const getTimeStr = () => {
@@ -20,7 +21,6 @@ const ContestSideBar = props => {
     const { totalEntries } = props;
     const { User, prize } = props.contestData || {};
     const user = User || {};
-    const avatar = user.avatar || 'anon.png';
     return (
       <div className={styles.contestSideBarInfo}>
         <div className={styles.contestInfo}>
@@ -67,12 +67,10 @@ const ContestSideBar = props => {
             </span>
             <div className={styles.customerInfo}>
               <img
-                src={
-                  avatar === 'anon.png'
-                    ? CONSTANTS.ANONYM_IMAGE_PATH
-                    : `${CONSTANTS.publicURL}${avatar}`
-                }
+                src={getAvatarSrc(user.avatar)}
                 alt='user'
+                onError={handleAvatarError}
+                onLoad={clearAvatarFallback}
               />
               <div className={styles.customerNameContainer}>
                 <span>{`${user.firstName || ''} ${user.lastName || ''}`}</span>

@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { isEqual, remove } from 'lodash';
+import { remove } from 'lodash';
 import * as restController from '../../api/rest/restController';
 import CONSTANTS from '../../constants';
 import {
@@ -29,7 +29,22 @@ const initialState = {
   catalogCreationMode: CONSTANTS.ADD_CHAT_TO_OLD_CATALOG,
 };
 
-//---------- getPreviewChat
+
+const findPreview = (previews, conversationId) =>
+  previews.find(preview => preview.id === conversationId);
+
+const updatePreviewFlags = (state, payload) => {
+  const preview = findPreview(state.messagesPreview, payload.id);
+  if (preview) {
+    if (payload.blackList !== undefined) preview.blackList = payload.blackList;
+    if (payload.favoriteList !== undefined) preview.favoriteList = payload.favoriteList;
+  }
+  if (state.chatData && state.chatData.id === payload.id) {
+    state.chatData = { ...state.chatData, ...payload };
+  }
+};
+
+
 export const getPreviewChat = decorateAsyncThunk({
   key: `${CHAT_SLICE_NAME}/getPreviewChat`,
   thunk: async () => {
@@ -50,7 +65,7 @@ const getPreviewChatExtraReducers = createExtraReducers({
   },
 });
 
-//---------- getDialogMessages
+
 export const getDialogMessages = decorateAsyncThunk({
   key: `${CHAT_SLICE_NAME}/getDialogMessages`,
   thunk: async payload => {
@@ -64,15 +79,17 @@ const getDialogMessagesExtraReducers = createExtraReducers({
   fulfilledReducer: (state, { payload }) => {
     state.messages = payload.messages;
     state.interlocutor = payload.interlocutor;
+  
+    state.chatData = payload.conversationData || null;
+    state.error = null;
   },
   rejectedReducer: (state, { payload }) => {
     state.messages = [];
-    state.interlocutor = null;
     state.error = payload;
   },
 });
 
-//---------- sendMessage
+
 export const sendMessage = decorateAsyncThunk({
   key: `${CHAT_SLICE_NAME}/sendMessage`,
   thunk: async payload => {
@@ -84,35 +101,29 @@ export const sendMessage = decorateAsyncThunk({
 const sendMessageExtraReducers = createExtraReducers({
   thunk: sendMessage,
   fulfilledReducer: (state, { payload }) => {
-    const { messagesPreview } = state;
-    let isNew = true;
-    messagesPreview.forEach(preview => {
-      if (isEqual(preview.participants, payload.message.participants)) {
-        preview.text = payload.message.body;
-        preview.sender = payload.message.sender;
-        preview.createAt = payload.message.createdAt;
-        isNew = false;
-      }
-    });
-    if (isNew) {
-      messagesPreview.push(payload.preview);
+    const { message, preview } = payload;
+    const existing = findPreview(state.messagesPreview, message.conversationId);
+    if (existing) {
+      existing.text = message.body;
+      existing.sender = message.sender;
+      existing.createdAt = message.createdAt;
+    } else {
+      state.messagesPreview.push(preview);
     }
-    const chatData = {
-      _id: payload.preview.id,
-      participants: payload.preview.participants,
-      favoriteList: payload.preview.favoriteList,
-      blackList: payload.preview.blackList,
+    state.chatData = {
+      id: preview.id,
+      blackList: preview.blackList,
+      favoriteList: preview.favoriteList,
     };
-    state.chatData = { ...state.chatData, ...chatData };
-    state.messagesPreview = messagesPreview;
-    state.messages = [...state.messages, payload.message];
+    state.messages = [...state.messages, message];
+    state.error = null;
   },
   rejectedReducer: (state, { payload }) => {
     state.error = payload;
   },
 });
 
-//---------- changeChatFavorite
+
 export const changeChatFavorite = decorateAsyncThunk({
   key: `${CHAT_SLICE_NAME}/changeChatFavorite`,
   thunk: async payload => {
@@ -124,20 +135,14 @@ export const changeChatFavorite = decorateAsyncThunk({
 const changeChatFavoriteExtraReducers = createExtraReducers({
   thunk: changeChatFavorite,
   fulfilledReducer: (state, { payload }) => {
-    const { messagesPreview } = state;
-    messagesPreview.forEach(preview => {
-      if (isEqual(preview.participants, payload.participants))
-        preview.favoriteList = payload.favoriteList;
-    });
-    state.chatData = payload;
-    state.messagesPreview = messagesPreview;
+    updatePreviewFlags(state, payload);
   },
   rejectedReducer: (state, { payload }) => {
     state.error = payload;
   },
 });
 
-//---------- changeChatBlock
+
 export const changeChatBlock = decorateAsyncThunk({
   key: `${CHAT_SLICE_NAME}/changeChatBlock`,
   thunk: async payload => {
@@ -149,20 +154,14 @@ export const changeChatBlock = decorateAsyncThunk({
 const changeChatBlockExtraReducers = createExtraReducers({
   thunk: changeChatBlock,
   fulfilledReducer: (state, { payload }) => {
-    const { messagesPreview } = state;
-    messagesPreview.forEach(preview => {
-      if (isEqual(preview.participants, payload.participants))
-        preview.blackList = payload.blackList;
-    });
-    state.chatData = payload;
-    state.messagesPreview = messagesPreview;
+    updatePreviewFlags(state, payload);
   },
   rejectedReducer: (state, { payload }) => {
     state.error = payload;
   },
 });
 
-//---------- getCatalogList
+
 export const getCatalogList = decorateAsyncThunk({
   key: `${CHAT_SLICE_NAME}/getCatalogList`,
   thunk: async payload => {
@@ -180,7 +179,7 @@ const getCatalogListExtraReducers = createExtraReducers({
   rejectedReducer,
 });
 
-//---------- addChatToCatalog
+
 export const addChatToCatalog = decorateAsyncThunk({
   key: `${CHAT_SLICE_NAME}/addChatToCatalog`,
   thunk: async payload => {
@@ -208,7 +207,7 @@ const addChatToCatalogExtraReducers = createExtraReducers({
   },
 });
 
-//---------- createCatalog
+
 export const createCatalog = decorateAsyncThunk({
   key: `${CHAT_SLICE_NAME}/createCatalog`,
   thunk: async payload => {
@@ -229,7 +228,7 @@ const createCatalogExtraReducers = createExtraReducers({
   },
 });
 
-//---------- deleteCatalog
+
 export const deleteCatalog = decorateAsyncThunk({
   key: `${CHAT_SLICE_NAME}/deleteCatalog`,
   thunk: async payload => {
@@ -253,7 +252,7 @@ const deleteCatalogExtraReducers = createExtraReducers({
   },
 });
 
-//---------- removeChatFromCatalog
+
 export const removeChatFromCatalog = decorateAsyncThunk({
   key: `${CHAT_SLICE_NAME}/removeChatFromCatalog`,
   thunk: async payload => {
@@ -280,7 +279,7 @@ const removeChatFromCatalogExtraReducers = createExtraReducers({
   },
 });
 
-//---------- changeCatalogName
+
 export const changeCatalogName = decorateAsyncThunk({
   key: `${CHAT_SLICE_NAME}/changeCatalogName`,
   thunk: async payload => {
@@ -307,36 +306,40 @@ const changeCatalogNameExtraReducers = createExtraReducers({
     state.isRenameCatalog = false;
   },
 });
-//-------------------------------------------------------
+
 
 const reducers = {
   changeBlockStatusInStore: (state, { payload }) => {
-    const { messagesPreview } = state;
-    messagesPreview.forEach(preview => {
-      if (isEqual(preview.participants, payload.participants))
-        preview.blackList = payload.blackList;
-    });
-    state.chatData = payload;
-    state.messagesPreview = messagesPreview;
+    updatePreviewFlags(state, payload);
   },
 
   addMessage: (state, { payload }) => {
     const { message, preview } = payload;
-    const { messagesPreview } = state;
-    let isNew = true;
-    messagesPreview.forEach(preview => {
-      if (isEqual(preview.participants, message.participants)) {
-        preview.text = message.body;
-        preview.sender = message.sender;
-        preview.createAt = message.createdAt;
-        isNew = false;
-      }
-    });
-    if (isNew) {
-      messagesPreview.push(preview);
+    const existing = findPreview(state.messagesPreview, message.conversationId);
+    if (existing) {
+      existing.text = message.body;
+      existing.sender = message.sender;
+      existing.createdAt = message.createdAt;
+    } else if (preview) {
+      state.messagesPreview.push(preview);
     }
-    state.messagesPreview = messagesPreview;
-    state.messages = [...state.messages, payload.message];
+
+    const isOpenDialog =
+      state.isExpanded &&
+      state.interlocutor &&
+      preview &&
+      preview.interlocutor &&
+      state.interlocutor.id === preview.interlocutor.id;
+    if (isOpenDialog) {
+      state.messages = [...state.messages, message];
+      if (!state.chatData) {
+        state.chatData = {
+          id: message.conversationId,
+          blackList: preview.blackList,
+          favoriteList: preview.favoriteList,
+        };
+      }
+    }
   },
 
   backToDialogList: state => {
@@ -344,8 +347,8 @@ const reducers = {
   },
 
   goToExpandedDialog: (state, { payload }) => {
-    state.interlocutor = { ...state.interlocutor, ...payload.interlocutor };
-    state.chatData = payload.conversationData;
+    state.interlocutor = payload.interlocutor;
+    state.chatData = payload.conversationData || null;
     state.isShow = true;
     state.isExpanded = true;
     state.messages = [];

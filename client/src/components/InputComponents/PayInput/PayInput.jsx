@@ -14,6 +14,10 @@ const PayInput = props => {
         <input
           {...field}
           placeholder={label}
+          autoComplete="off"
+          data-1p-ignore="true"
+          data-lpignore="true"
+          data-bwignore="true"
           className={classNames(classes.input, {
             [classes.notValid]: touched && error,
           })}
@@ -32,6 +36,10 @@ const PayInput = props => {
           maskChar={null}
           {...field}
           placeholder={label}
+          autoComplete="off"
+          data-1p-ignore="true"
+          data-lpignore="true"
+          data-bwignore="true"
           className={classNames(classes.input, {
             [classes.notValid]: touched && error,
           })}
@@ -48,6 +56,10 @@ const PayInput = props => {
       <input
         {...field}
         placeholder={label}
+        autoComplete="off"
+        data-1p-ignore="true"
+        data-lpignore="true"
+        data-bwignore="true"
         className={classNames(classes.input, {
           [classes.notValid]: touched && error,
         })}

@@ -24,7 +24,7 @@ const initialState = {
   imagePath: null,
 };
 
-//---------- getContestById
+
 export const getContestById = decorateAsyncThunk({
   key: `${CONTEST_BY_ID_SLICE_NAME}/getContest`,
   thunk: async payload => {
@@ -52,7 +52,7 @@ const getContestByIdExtraReducers = createExtraReducers({
   rejectedReducer,
 });
 
-//---------- addOffer
+
 export const addOffer = decorateAsyncThunk({
   key: `${CONTEST_BY_ID_SLICE_NAME}/addOffer`,
   thunk: async payload => {
@@ -65,14 +65,14 @@ const addOfferExtraReducers = createExtraReducers({
   thunk: addOffer,
   fulfilledReducer: (state, { payload }) => {
     state.offers.unshift(payload);
-    state.error = null;
+    state.addOfferError = null;
   },
   rejectedReducer: (state, { payload }) => {
     state.addOfferError = payload;
   },
 });
 
-//---------- setOfferStatus
+
 export const setOfferStatus = decorateAsyncThunk({
   key: `${CONTEST_BY_ID_SLICE_NAME}/setOfferStatus`,
   thunk: async payload => {
@@ -85,20 +85,20 @@ const setOfferStatusExtraReducers = createExtraReducers({
   thunk: setOfferStatus,
   fulfilledReducer: (state, { payload }) => {
     state.offers.forEach(offer => {
-      // Handle moderator approve action - only update the specific offer
+
       if (payload.status === CONSTANTS.OFFER_STATUS_APPROVED) {
         if (payload.id === offer.id) {
           offer.status = CONSTANTS.OFFER_STATUS_APPROVED;
         }
       }
-      // Handle customer resolve action - mark winner and reject others
+      
       else if (payload.status === CONSTANTS.OFFER_STATUS_WON) {
         offer.status =
           payload.id === offer.id
             ? CONSTANTS.OFFER_STATUS_WON
             : CONSTANTS.OFFER_STATUS_REJECTED;
       }
-      // Handle reject action
+    
       else if (payload.status === CONSTANTS.OFFER_STATUS_REJECTED) {
         if (payload.id === offer.id) {
           offer.status = CONSTANTS.OFFER_STATUS_REJECTED;
@@ -112,7 +112,6 @@ const setOfferStatusExtraReducers = createExtraReducers({
   },
 });
 
-//---------- changeMark
 export const changeMark = decorateAsyncThunk({
   key: `${CONTEST_BY_ID_SLICE_NAME}/changeMark`,
   thunk: async payload => {
@@ -139,7 +138,6 @@ const changeMarkExtraReducers = createExtraReducers({
   },
 });
 
-//-----------------------------------------------------
 
 const reducers = {
   updateStoreAfterUpdateContest: (state, { payload }) => {

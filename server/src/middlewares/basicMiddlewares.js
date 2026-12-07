@@ -43,17 +43,22 @@ module.exports.canGetContest = async (req, res, next) => {
 };
 
 module.exports.onlyForCreative = (req, res, next) => {
-  if (req.tokenData.role === CONSTANTS.CUSTOMER) {
-    next(new RightsError());
-  } else {
-    next();
+  if (req.tokenData.role !== CONSTANTS.CREATOR) {
+    return next(new RightsError('this action is only for creatives'));
   }
-
+  next();
 };
 
 module.exports.onlyForCustomer = (req, res, next) => {
   if (req.tokenData.role !== CONSTANTS.CUSTOMER) {
     return next(new RightsError('this page only for customers'));
+  }
+  next();
+};
+
+module.exports.onlyForCustomerOrCreator = (req, res, next) => {
+  if (![CONSTANTS.CUSTOMER, CONSTANTS.CREATOR].includes(req.tokenData.role)) {
+    return next(new RightsError('this action is only for customers and creatives'));
   }
   next();
 };

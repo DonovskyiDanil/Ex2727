@@ -15,21 +15,20 @@ module.exports.loginSchem = yup.object().shape({
 });
 
 module.exports.paymentSchem = yup.object().shape({
-  // Номер карты (16-19 цифр, возможно с пробелами)
+
   number: yup.string()
     .required()
     .matches(/^[0-9\s]{16,19}$/, 'Неверный формат номера карты'),
 
-  // Имя как в базе (yriy), минимум 1 символ
+
   name: yup.string()
     .required()
     .min(1),
 
-  // Строго MM/YY (например, 09/26)
   expiry: yup.string()
     .required()
     .matches(/^(0[1-9]|1[0-2])\/\d{2}$/, 'Формат даты должен быть MM/YY'),
-  // Код безопасности (3 или 4 цифры)
+
   cvc: yup.string()
     .required()
     .min(3)

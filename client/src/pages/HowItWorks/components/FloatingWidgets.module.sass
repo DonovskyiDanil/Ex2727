@@ -1,0 +1,208 @@
+@use '../HowItWorksPage.module.sass' as vars
+
+.drawerWrap
+  position: fixed
+  right: 0
+  top: 50%
+  transform: translateY(-50%)
+  z-index: 40
+  display: flex
+  align-items: center
+
+.drawerPanel
+  background-color: vars.$surface
+  border: 1px solid vars.$border
+  border-top-left-radius: 12px
+  border-bottom-left-radius: 12px
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12)
+  padding: 12px
+  margin-right: 4px
+  width: 224px
+  font-size: 12px
+
+.drawerHeader
+  display: flex
+  align-items: center
+  justify-content: space-between
+  font-weight: 700
+  color: #1e293b
+  padding-bottom: 8px
+  margin-bottom: 8px
+  border-bottom: 1px solid #f1f5f9
+
+.drawerClose
+  background: transparent
+  border: none
+  color: #94a3b8
+  cursor: pointer
+  display: inline-flex
+
+  &:hover
+    color: #334155
+
+.drawerList
+  list-style: none
+  margin: 0
+  padding: 0
+  display: flex
+  flex-direction: column
+  gap: 6px
+
+.drawerLink
+  color: #475569
+  text-decoration: none
+  display: block
+
+  &:hover
+    color: vars.$blue
+
+.drawerTabBtn
+  background-color: #64696e
+  color: #ffffff
+  border: none
+  width: 20px
+  height: 64px
+  border-top-left-radius: 6px
+  border-bottom-left-radius: 6px
+  display: flex
+  align-items: center
+  justify-content: center
+  cursor: pointer
+
+  &:hover
+    background-color: #52565b
+
+.chatWidgetWrap
+  position: fixed
+  bottom: 20px
+  right: 20px
+  z-index: 50
+
+.chatWindow
+  margin-bottom: 12px
+  width: 320px
+  background-color: vars.$surface
+  border-radius: 16px
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2)
+  border: 1px solid vars.$border
+  overflow: hidden
+
+  @media (min-width: 640px)
+    width: 380px
+
+.chatHeader
+  background-color: vars.$blue
+  color: #ffffff
+  padding: 12px 16px
+  display: flex
+  align-items: center
+  justify-content: space-between
+
+.chatTitle
+  font-weight: 700
+  font-size: 14px
+
+.chatSub
+  font-size: 11px
+  color: #dbeafe
+
+.chatClose
+  background: transparent
+  border: none
+  color: rgba(255, 255, 255, 0.85)
+  cursor: pointer
+
+  &:hover
+    color: #ffffff
+
+.chatBody
+  padding: 16px
+  height: 240px
+  overflow-y: auto
+  display: flex
+  flex-direction: column
+  gap: 10px
+  background-color: #f8fafc
+  font-size: 12px
+
+.chatRowUser
+  display: flex
+  justify-content: flex-end
+
+.chatRowBot
+  display: flex
+  justify-content: flex-start
+
+.chatBubbleUser
+  max-width: 80%
+  padding: 8px 14px
+  border-radius: 16px
+  border-bottom-right-radius: 4px
+  background-color: vars.$blue
+  color: #ffffff
+  line-height: 1.5
+
+.chatBubbleBot
+  max-width: 80%
+  padding: 8px 14px
+  border-radius: 16px
+  border-bottom-left-radius: 4px
+  background-color: vars.$surface
+  color: #334155
+  border: 1px solid vars.$border
+  line-height: 1.5
+
+.chatForm
+  padding: 10px
+  background-color: vars.$surface
+  border-top: 1px solid vars.$border
+  display: flex
+  align-items: center
+  gap: 8px
+
+.chatInput
+  flex: 1
+  font-size: 12px
+  padding: 8px 12px
+  background-color: #f1f5f9
+  border: none
+  border-radius: 9999px
+  outline: none
+
+  &:focus
+    background-color: vars.$surface
+    box-shadow: 0 0 0 1px vars.$blue
+
+.chatSendBtn
+  width: 32px
+  height: 32px
+  border-radius: 9999px
+  border: none
+  background-color: vars.$blue
+  color: #ffffff
+  display: flex
+  align-items: center
+  justify-content: center
+  cursor: pointer
+
+  &:hover
+    background-color: vars.$blue-hover
+
+.chatLauncher
+  width: 40px
+  height: 40px
+  border-radius: 9999px
+  border: none
+  background-color: vars.$blue
+  color: #ffffff
+  box-shadow: 0 8px 18px rgba(83, 99, 237, 0.3)
+  display: flex
+  align-items: center
+  justify-content: center
+  cursor: pointer
+  margin-left: auto
+  transition: transform 150ms ease, background-color 150ms ease
+
+  &:hover
+    transform: scale(1.05)
+    background-color: vars.$blue-hover

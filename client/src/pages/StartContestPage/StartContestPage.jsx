@@ -1,6 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { updateBundle } from '../../store/slices/bundleSlice';
 import BundleBox from '../../components/BundleBox/BundleBox';
 import CONSTANTS from '../../constants';
@@ -10,8 +10,8 @@ import ProgressBar from '../../components/ProgressBar/ProgressBar';
 const StartContestPage = props => {
   const navigate = useNavigate();
 
-  if (props.userStore.data.role !== CONSTANTS.CUSTOMER) {
-    navigate('/', { replace: true });
+  if (props.userStore.data?.role !== CONSTANTS.CUSTOMER) {
+    return <Navigate to="/" replace />;
   }
 
   const setBundle = bundleStr => {

@@ -4,6 +4,7 @@ import UpdateUserInfoForm from '../UpdateUserInfoForm/UpdateUserInfoForm';
 import { updateUser } from '../../store/slices/userSlice';
 import { changeEditModeOnUserProfile } from '../../store/slices/userProfileSlice';
 import CONSTANTS from '../../constants';
+import { clearAvatarFallback, getAvatarSrc, handleAvatarError } from '../../utils/avatar';
 import styles from './UserInfo.module.sass';
 
 const UserInfo = (props) => {
@@ -18,7 +19,7 @@ const UserInfo = (props) => {
 
   const { isEdit, changeEditMode, data } = props;
   const { 
-    avatar = 'anon.png', 
+    avatar,
     firstName = '', 
     lastName = '', 
     displayName = '', 
@@ -33,13 +34,11 @@ const UserInfo = (props) => {
       ) : (
         <div className={styles.infoContainer}>
           <img
-            src={
-              avatar === 'anon.png'
-                ? CONSTANTS.ANONYM_IMAGE_PATH
-                : `${CONSTANTS.publicURL}${avatar}`
-            }
+            src={getAvatarSrc(avatar)}
             className={styles.avatar}
-            alt="user"
+            alt="Profile avatar"
+            onError={handleAvatarError}
+            onLoad={clearAvatarFallback}
           />
           <div className={styles.infoContainer}>
             <div className={styles.infoBlock}>

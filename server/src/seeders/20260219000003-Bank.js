@@ -4,14 +4,14 @@ module.exports = {
       {
         cardNumber: '4564654564564564',
         name: 'SquadHelp',
-        expiry: '11/26',
+        expiry: '11/29',
         cvc: '453',
         balance: 0,
       },
       {
         cardNumber: '4111111111111111',
         name: 'yriy',
-        expiry: '09/26',
+        expiry: '09/29',
         cvc: '505',
         balance: 5000,
       },
@@ -19,7 +19,7 @@ module.exports = {
   },
 
   down: (queryInterface, Sequelize) => {
-    // Эта команда удалит все записи из таблицы Banks при откате (undo)
+
     return queryInterface.bulkDelete('Banks', null, {});
   },
 };

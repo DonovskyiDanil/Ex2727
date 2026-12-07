@@ -1,0 +1,245 @@
+@use '../HowItWorksPage.module.sass' as vars
+
+.navDropdownWrap
+  position: relative
+  display: inline-flex
+  align-items: center
+
+.navLink
+  font-size: 16px
+  font-weight: 400
+  line-height: 24px
+  color: #475569
+  text-decoration: none
+  transition: color 150ms ease
+
+  &:hover
+    color: vars.$blue
+
+.navTriggerBtn
+  background: transparent
+  border: none
+  padding: 6px 0
+  font-family: inherit
+  cursor: pointer
+
+.navLinkActive
+  color: vars.$blue
+  font-weight: 600
+
+.registerMenuPanel
+  position: absolute
+  top: calc(100% + 25px)
+  left: -120px
+  width: 720px
+  min-height: 318.14px
+  max-width: calc(100vw - 48px)
+  background-color: vars.$surface
+  border: 1px solid rgba(226, 232, 240, 0.95)
+  border-radius: 16px
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.16), 0 4px 16px rgba(15, 23, 42, 0.06)
+  display: grid
+  grid-template-columns: 380px 340px
+  overflow: hidden
+  z-index: 60
+  animation: registerFadeIn 150ms ease-out
+  box-sizing: border-box
+
+@keyframes registerFadeIn
+  from
+    opacity: 0
+    transform: translateY(-6px)
+  to
+    opacity: 1
+    transform: translateY(0)
+
+/* 1-й блок (левый): 380 x 316.14 */
+.menuColLeft
+  width: 380px
+  min-height: 316.14px
+  padding: 12px
+  display: flex
+  flex-direction: column
+  gap: 6px
+  border-right: 1px solid #eef2f6
+  box-sizing: border-box
+
+.featureItem
+  width: 356px
+  min-height: 83px
+  display: flex
+  align-items: flex-start
+  gap: 12px
+  padding: 10px 12px
+  border-radius: 12px
+  text-decoration: none
+  cursor: pointer
+  box-sizing: border-box
+  transition: background-color 150ms ease
+
+  &:hover
+    background-color: #f8fafc
+
+.featureIconBox
+  width: 54px
+  height: 54px
+  border-radius: 12px
+  display: flex
+  align-items: center
+  justify-content: center
+  flex-shrink: 0
+  margin-top: 1px
+  overflow: hidden
+
+.featureImg
+  width: 54px
+  height: 54px
+  object-fit: contain
+  border-radius: 12px
+  display: block
+
+.featureBody
+  flex: 1
+  min-width: 0
+
+.featureTitleRow
+  display: inline-flex
+  align-items: center
+  gap: 4px
+  font-size: 13px
+  font-weight: 700
+  color: vars.$ink
+  margin-bottom: 3px
+  transition: color 150ms ease
+
+  .featureItem:hover &
+    color: vars.$blue
+
+.featureChevron
+  color: #94a3b8
+  transition: transform 150ms ease, color 150ms ease
+
+  .featureItem:hover &
+    transform: translateX(2px)
+    color: vars.$blue
+
+.featureDesc
+  margin: 0
+  font-size: 11.5px
+  line-height: 1.45
+  color: vars.$muted
+
+/* 2-й блок (правый): 340 x 316.14 */
+.menuColRight
+  width: 340px
+  min-height: 316.14px
+  padding: 20px 22px 24px
+  display: flex
+  flex-direction: column
+  justify-content: space-between
+  box-sizing: border-box
+
+.extBlock
+  padding-bottom: 14px
+  border-bottom: 1px solid #eef2f6
+
+.colHeading
+  font-size: 12.5px
+  font-weight: 700
+  color: vars.$ink
+  margin-bottom: 12px
+
+.extGrid
+  display: grid
+  grid-template-columns: repeat(4, minmax(0, 1fr))
+  gap: 8px
+  margin-bottom: 10px
+
+.extPill
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  padding: 5px 8px
+  border-radius: 8px
+  background-color: #f1f5f9
+  color: #334155
+  font-size: 11.5px
+  font-weight: 600
+  text-decoration: none
+  cursor: pointer
+  transition: background-color 150ms ease, color 150ms ease
+
+  &:hover
+    background-color: vars.$blue-soft
+    color: vars.$blue
+
+.viewAllLink
+  display: inline-flex
+  align-items: center
+  gap: 4px
+  font-size: 11.5px
+  font-weight: 600
+  color: #64748b
+  text-decoration: none
+  cursor: pointer
+  transition: color 150ms ease
+
+  &:hover
+    color: vars.$blue
+
+.exploreBlock
+  padding-top: 2px
+
+.exploreList
+  list-style: none
+  margin: 0
+  padding: 0
+  display: flex
+  flex-direction: column
+  gap: 6px
+
+.exploreLink
+  display: inline-flex
+  align-items: center
+  gap: 8px
+  padding: 4px 0
+  font-size: 12.5px
+  font-weight: 500
+  color: #334155
+  text-decoration: none
+  cursor: pointer
+  transition: color 150ms ease
+
+  &:hover
+    color: vars.$blue
+
+.exploreIcon
+  color: #64748b
+  flex-shrink: 0
+  transition: color 150ms ease
+
+  .exploreLink:hover &
+    color: vars.$blue
+
+.newBadge
+  display: inline-flex
+  align-items: center
+  padding: 1px 7px
+  border-radius: 9999px
+  background-color: #eef2ff
+  color: #4f46e5
+  font-size: 10px
+  font-weight: 700
+
+@media (max-width: 780px)
+  .registerMenuPanel
+    width: auto
+    min-height: auto
+    grid-template-columns: 1fr
+
+  .menuColLeft,
+  .menuColRight,
+  .featureItem
+    width: auto
+    height: auto
+    min-height: auto

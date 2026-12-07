@@ -17,29 +17,26 @@ const Payment = (props) => {
   
   const navigate = useNavigate();
 
-  // 1. Исправляем ошибку "Cannot update a component while rendering"
   useEffect(() => {
     if (isEmpty(contests)) {
       navigate('/startContest', { replace: true });
     }
   }, [contests, navigate]);
 
-  // 2. Оптимизируем формирование массива конкурсов (useMemo, чтобы не пересчитывать при каждом рендере)
+
   const contestArray = useMemo(() => {
-    return Object.values(contests).map(contest => ({
-      ...contest,
-      haveFile: !!contest.file
-    }));
+    return Object.values(contests);
   }, [contests]);
 
   const handlePay = (values) => {
+    const total = contestArray.length * 100;
     executePayment({
       data: {
         number: values.number,
         expiry: values.expiry,
         cvc: values.cvc,
         contests: contestArray,
-        price: 100,
+        price: total,
       },
       navigate,
     });
@@ -47,7 +44,7 @@ const Payment = (props) => {
 
   const goBack = () => navigate(-1);
 
-  // Если данных нет, ничего не рендерим, пока работает useEffect
+
   if (isEmpty(contests)) {
     return null;
   }
@@ -74,11 +71,11 @@ const Payment = (props) => {
         <span className={styles.orderHeader}>Order Summary</span>
         <div className={styles.packageInfoContainer}>
           <span className={styles.packageName}>Package Name: Standard</span>
-          <span className={styles.packagePrice}>$100 USD</span>
+          <span className={styles.packagePrice}>${contestArray.length * 100} USD</span>
         </div>
         <div className={styles.resultPriceContainer}>
           <span>Total:</span>
-          <span>$100.00 USD</span>
+          <span>${(contestArray.length * 100).toFixed(2)} USD</span>
         </div>
         <a 
           href="https://www.google.com" 
@@ -97,7 +94,7 @@ const mapStateToProps = (state) => ({
   contestCreationStore: state.contestCreationStore,
 });
 
-// Переименовал функции для ясности, чтобы не путать с экшенами
+
 const mapDispatchToProps = (dispatch) => ({
   executePayment: ({ data, navigate }) => dispatch(pay({ data, navigate })),
   resetPaymentStore: () => dispatch(clearPaymentStore()),
