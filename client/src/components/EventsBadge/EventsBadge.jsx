@@ -1,5 +1,5 @@
 import React from 'react';
-import { useExpiredEventsCount } from './useExpiredEventsCount';
+import { useExpiredEventsCount } from '../../hooks/useExpiredEventsCount';
 import styles from './EventsBadge.module.sass';
 
 const EventsBadge = ({ className = '' }) => {

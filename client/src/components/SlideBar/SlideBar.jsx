@@ -19,7 +19,7 @@ const SliderBar = props => {
     lazyLoad: true,
   }), []);
 
-  // Validate images - must be a non-empty array or object
+
   const hasValidImages = useMemo(() => {
     if (!images) return false;
     if (Array.isArray(images)) return images.length > 0;
@@ -27,7 +27,7 @@ const SliderBar = props => {
     return false;
   }, [images]);
 
-  // Validate carouselType and get className
+ 
   const className = useMemo(() => {
     if (!carouselType) return '';
     switch (carouselType) {
@@ -42,7 +42,7 @@ const SliderBar = props => {
     }
   }, [carouselType, style]);
 
-  // Render slides based on carouselType
+
   const slides = useMemo(() => {
     if (!hasValidImages || !carouselType) return null;
     
@@ -80,21 +80,21 @@ const SliderBar = props => {
     }
   }, [images, carouselType, hasValidImages, style]);
 
-  // Don't render if we don't have valid images or className
+
   if (!hasValidImages || !className || !slides) {
     return null;
   }
 
-  // Handle Flickity initialization
+
   useEffect(() => {
-    // Set a small delay to ensure DOM is ready
+
     const timer = setTimeout(() => {
       setIsReady(true);
     }, 100);
     return () => clearTimeout(timer);
   }, []);
 
-  // Handle Flickity events
+
   const handleFlickityReady = () => {
     console.log('Flickity ready for carousel:', carouselType);
   };

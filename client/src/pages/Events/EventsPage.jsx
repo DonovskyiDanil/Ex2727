@@ -1,20 +1,14 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import styles from './EventsPage.module.sass';
 import { format, formatDistanceToNowStrict, isPast, isValid } from 'date-fns';
 import { enUS } from 'date-fns/locale';
 import {
-  EVENTS_STORAGE_KEY,
-  EVENTS_SYNC_EVENT,
-  countExpiredEvents,
-  emitEventsSync,
-} from '../../components/EventsBadge/useExpiredEventsCount';
-
-export {
-  EVENTS_STORAGE_KEY,
-  EVENTS_SYNC_EVENT,
-  countExpiredEvents,
-  emitEventsSync,
-};
+  addEvent,
+  deleteEvent,
+  setEventsUser,
+} from '../../store/slices/eventsSlice';
+import { useExpiredEventsCount } from '../../hooks/useExpiredEventsCount';
 
 const getEventDateValue = (event) => event?.targetDate ?? event?.dateTime ?? '';
 
@@ -22,33 +16,6 @@ const safeParseDate = (dateValue) => {
   if (!dateValue) return null;
   const parsed = new Date(dateValue);
   return isValid(parsed) ? parsed : null;
-};
-
-const sortByTargetDate = (items) => {
-  return [...items].sort((a, b) => {
-    const timeA = safeParseDate(getEventDateValue(a))?.getTime() ?? Number.MAX_SAFE_INTEGER;
-    const timeB = safeParseDate(getEventDateValue(b))?.getTime() ?? Number.MAX_SAFE_INTEGER;
-    return timeA - timeB;
-  });
-};
-
-const readStoredEvents = () => {
-  try {
-    const raw = localStorage.getItem(EVENTS_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    const valid = parsed.filter(
-      (item) => item && typeof item.name === 'string' && safeParseDate(getEventDateValue(item))
-    );
-    return sortByTargetDate(valid);
-  } catch {
-    return [];
-  }
-};
-
-export const getExpiredEventsCount = () => {
-  return countExpiredEvents(readStoredEvents());
 };
 
 const TimerItem = ({ event, onDelete }) => {
@@ -72,7 +39,6 @@ const TimerItem = ({ event, onDelete }) => {
         clearInterval(intervalRef.current);
         intervalRef.current = null;
       }
-      emitEventsSync();
       return;
     }
 
@@ -99,15 +65,18 @@ const TimerItem = ({ event, onDelete }) => {
   return (
     <li className={`${styles.timerItem} ${passed ? styles.passed : ''}`}>
       <div className={styles.timerInfo}>
-        <h3 className={styles.eventName}>{event.name}</h3>
+        <h3 className={styles.eventName}>{event.title}</h3>
         <p className={styles.eventDate}>Date: {formattedDate}</p>
         <p className={styles.timeLeft}>{timeLeft}</p>
+        <p className={styles.timeLeft}>
+          Reminder: {event.notifyBefore === 0 ? 'at event time' : `${event.notifyBefore} minutes before`}
+        </p>
       </div>
       <button
         type="button"
         onClick={() => onDelete(event.id)}
         className={styles.deleteButton}
-        aria-label={`Delete ${event.name}`}
+        aria-label={`Delete ${event.title}`}
       >
         &times;
       </button>
@@ -116,19 +85,31 @@ const TimerItem = ({ event, onDelete }) => {
 };
 
 const EventsPage = () => {
+  const dispatch = useDispatch();
+  const { data: user } = useSelector((state) => state.userStore);
+  const { events: storedEvents, userId } = useSelector((state) => state.eventsStore);
+  const rawCustomerId = user?.id ?? user?._id;
+  const customerId =
+    user?.role === 'customer' && rawCustomerId != null
+      ? String(rawCustomerId)
+      : null;
   const [eventName, setEventName] = useState('');
   const [eventDateTime, setEventDateTime] = useState('');
+  const [notifyBefore, setNotifyBefore] = useState('15');
   const [errorMessage, setErrorMessage] = useState('');
-  const [events, setEvents] = useState(() => readStoredEvents());
+  const events = customerId === userId ? storedEvents : [];
+  const sortedEvents = [...events].sort((a, b) => {
+    const timeA = safeParseDate(getEventDateValue(a))?.getTime() ?? Number.MAX_SAFE_INTEGER;
+    const timeB = safeParseDate(getEventDateValue(b))?.getTime() ?? Number.MAX_SAFE_INTEGER;
+    return timeA - timeB;
+  });
+  const remindersDue = useExpiredEventsCount();
 
   useEffect(() => {
-    try {
-      localStorage.setItem(EVENTS_STORAGE_KEY, JSON.stringify(events));
-      emitEventsSync();
-    } catch {
-      // Ignore localStorage write errors
+    if (customerId !== userId) {
+      dispatch(setEventsUser(customerId));
     }
-  }, [events]);
+  }, [customerId, userId, dispatch]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -147,29 +128,32 @@ const EventsPage = () => {
 
     setErrorMessage('');
 
-    const newEvent = {
-      id: typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-      name: trimmedName,
+    dispatch(addEvent({
+      title: trimmedName,
       targetDate: eventDateTime,
+      notifyBefore: Number(notifyBefore),
       createdAt: new Date().toISOString(),
-    };
-
-    setEvents((prevEvents) => sortByTargetDate([...prevEvents, newEvent]));
+    }));
     setEventName('');
     setEventDateTime('');
   };
 
   const handleDelete = (id) => {
-    setEvents((prevEvents) => prevEvents.filter((event) => event.id !== id));
+    dispatch(deleteEvent(id));
   };
 
   return (
     <div className={styles.eventsPage}>
-      <h1 className={styles.pageTitle}>Event Timers</h1>
+      <h1 className={styles.pageTitle}>Contest Reminders</h1>
+      {remindersDue > 0 && (
+        <p className={styles.errorText} role="status">
+          {remindersDue} {remindersDue === 1 ? 'reminder is' : 'reminders are'} due.
+        </p>
+      )}
 
       <form onSubmit={handleSubmit} className={styles.eventForm} noValidate>
         <div className={styles.formGroup}>
-          <label htmlFor="eventName">Event Name:</label>
+          <label htmlFor="eventName">Reminder Name:</label>
           <input
             type="text"
             id="eventName"
@@ -180,7 +164,7 @@ const EventsPage = () => {
           />
         </div>
         <div className={styles.formGroup}>
-          <label htmlFor="eventDateTime">Date and Time:</label>
+          <label htmlFor="eventDateTime">Contest Date and Time:</label>
           <input
             type="datetime-local"
             id="eventDateTime"
@@ -189,18 +173,33 @@ const EventsPage = () => {
             required
           />
         </div>
+        <div className={styles.formGroup}>
+          <label htmlFor="notifyBefore">Remind me:</label>
+          <select
+            id="notifyBefore"
+            value={notifyBefore}
+            onChange={(e) => setNotifyBefore(e.target.value)}
+          >
+            <option value="0">At event time</option>
+            <option value="5">5 minutes before</option>
+            <option value="15">15 minutes before</option>
+            <option value="30">30 minutes before</option>
+            <option value="60">1 hour before</option>
+            <option value="1440">1 day before</option>
+          </select>
+        </div>
         {errorMessage && <p className={styles.errorText}>{errorMessage}</p>}
         <button type="submit" className={styles.submitButton}>
-          Add Event Timer
+          Add Reminder
         </button>
       </form>
 
       <div className={styles.timersListContainer}>
-        {events.length === 0 ? (
-          <p className={styles.noTimers}>No timers set yet. Add one above!</p>
+        {sortedEvents.length === 0 ? (
+          <p className={styles.noTimers}>No reminders set yet. Add one above.</p>
         ) : (
           <ul className={styles.timersList}>
-            {events.map((event) => (
+            {sortedEvents.map((event) => (
               <TimerItem key={event.id} event={event} onDelete={handleDelete} />
             ))}
           </ul>

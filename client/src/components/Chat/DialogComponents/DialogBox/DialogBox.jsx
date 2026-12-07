@@ -2,6 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import styles from './DialogBox.module.sass';
 import CONSTANTS from '../../../../constants';
+import { clearAvatarFallback, getAvatarSrc, handleAvatarError } from '../../../../utils/avatar';
 
 const DialogBox = props => {
   const {
@@ -33,12 +34,10 @@ const DialogBox = props => {
       }
     >
       <img
-        src={
-          interlocutor.avatar === 'anon.png'
-            ? CONSTANTS.ANONYM_IMAGE_PATH
-            : `${CONSTANTS.publicURL}${interlocutor.avatar}`
-        }
+        src={getAvatarSrc(interlocutor?.avatar)}
         alt='user'
+        onError={handleAvatarError}
+        onLoad={clearAvatarFallback}
       />
       <div className={styles.infoContainer}>
         <div className={styles.interlocutorInfo}>

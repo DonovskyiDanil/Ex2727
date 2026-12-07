@@ -2,10 +2,12 @@
   display: flex
   justify-content: flex-start
   align-items: center
+  width: 100%
   border-top: 1px solid #f3f3f3
   padding: 0 15px
   margin-top: 8px
   padding-top: 7px
+  box-sizing: border-box
 
   &:last-child
     border: none
@@ -17,9 +19,15 @@
     flex-direction: row
     justify-content: space-between
     align-items: center
+    width: 100%
 
     button
-      position: relative
+      display: flex
+      flex: 0 0 36px
+      justify-content: center
+      align-items: center
+      width: 36px
+      height: 36px
       padding: 0
       border: none
       background-color: white
@@ -27,21 +35,23 @@
       cursor: var(--black-hand-cursor)
 
     img
-      position: absolute
-      margin-left: 20px
+      display: block
+      position: static
+      width: 24px
+      height: 24px
+      margin: 0
       cursor: var(--black-hand-cursor)
-      top: -15px
-      left: -8px
       transition: transform 0.2s ease
-      transform: rotate(150deg)
+      transform: none
 
       &:hover
-        width: 35px
-        height: 35px
+        transform: scale(1.1)
 
     .container
       display: flex
-      padding: 0 15px
+      flex: 1 1 auto
+      min-width: 0
+      padding: 0 8px 0 0
       justify-content: flex-start
       align-items: center
 
@@ -62,7 +72,9 @@
         border: 1px solid red !important
 
       .input
-        height: 20px
+        width: 100%
+        height: 36px
+        box-sizing: border-box
         outline: none
         border-radius: 6px
         padding: 6px

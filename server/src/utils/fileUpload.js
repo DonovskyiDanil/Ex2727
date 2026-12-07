@@ -25,7 +25,10 @@ const upload = multer({
   limits: { fileSize: 5 * 1024 * 1024, files: 3 },
   fileFilter(req, file, cb) {
     const allowedTypes = new Set(['image/jpeg', 'image/png', 'image/gif', 'image/webp']);
-    cb(null, allowedTypes.has(file.mimetype));
+    if (!allowedTypes.has(file.mimetype)) {
+      return cb(new BadRequestError('Upload a PNG, JPEG, GIF, or WEBP image.'));
+    }
+    cb(null, true);
   },
 });
 const uploadAvatars = upload.single('file');
@@ -37,8 +40,13 @@ const uploadLogoFiles = upload.single('offerData');
 const handleUpload = (uploadMiddleware) => (req, res, next) => {
   uploadMiddleware(req, res, (err) => {
     if (err) {
+      if (err instanceof BadRequestError) {
+        return next(err);
+      }
       return next(new BadRequestError(
-        err instanceof multer.MulterError ? 'Uploaded file is too large' : 'File upload failed'
+        err instanceof multer.MulterError && err.code === 'LIMIT_FILE_SIZE'
+          ? 'Images must be 5 MB or smaller.'
+          : 'File upload failed.'
       ));
     }
     next();

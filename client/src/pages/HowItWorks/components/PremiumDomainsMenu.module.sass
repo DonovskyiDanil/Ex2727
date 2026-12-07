@@ -1,0 +1,224 @@
+@use '../HowItWorksPage.module.sass' as vars
+
+$atomFont: 'Outfit', sans-serif
+
+.navDropdownWrap
+  position: relative
+  display: inline-flex
+  align-items: center
+
+.navLink
+  font-family: 'DM Sans', sans-serif
+  font-optical-sizing: auto
+  font-size: 16px
+  font-weight: 400
+  line-height: 24px
+  color: #475569
+  text-decoration: none
+  transition: color 150ms ease
+
+  &:hover
+    color: vars.$blue
+
+.navTriggerBtn
+  background: transparent
+  border: none
+  padding: 6px 0
+  cursor: pointer
+
+.navLinkActive
+  color: vars.$blue
+  font-weight: 600
+
+.megaMenuPanel
+  position: absolute
+  top: calc(100% + 25px)
+  left: -140px
+  width: 998px
+  min-height: 320.57px
+  max-width: calc(100vw - 48px)
+  background-color: vars.$surface
+  border: 1px solid rgba(226, 232, 240, 0.95)
+  border-radius: 16px
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.16), 0 4px 16px rgba(15, 23, 42, 0.06)
+  display: grid
+  grid-template-columns: 380px 309px 309px
+  overflow: hidden
+  z-index: 60
+  animation: megaFadeIn 150ms ease-out
+  box-sizing: border-box
+  font-family: $atomFont
+  font-optical-sizing: auto
+
+@keyframes megaFadeIn
+  from
+    opacity: 0
+    transform: translateY(-6px)
+  to
+    opacity: 1
+    transform: translateY(0)
+
+/* 1-й блок (левый): 380 x 320.57 */
+.megaColLeft
+  width: 380px
+  min-height: 320.57px
+  padding: 20px
+  display: flex
+  flex-direction: column
+  gap: 8px
+  border-right: 1px solid #f1f5f9
+  box-sizing: border-box
+
+/* 2-й блок (средний): 309 x 320.57 */
+.megaColMiddle
+  width: 309px
+  min-height: 320.57px
+  padding: 22px 20px
+  border-right: 1px solid #f1f5f9
+  box-sizing: border-box
+
+/* 3-й блок (правый): 309 x 320.57 */
+.megaColRight
+  width: 309px
+  min-height: 320.57px
+  padding: 22px 20px
+  box-sizing: border-box
+
+.marketplaceItem
+  display: flex
+  align-items: flex-start
+  gap: 14px
+  padding: 12px
+  border-radius: 12px
+  text-decoration: none
+  cursor: pointer
+  transition: background-color 150ms ease
+
+  &:hover
+    background-color: #f8fafc
+
+.marketplaceIconBox
+  width: 54px
+  height: 54px
+  border-radius: 12px
+  display: flex
+  align-items: center
+  justify-content: center
+  flex-shrink: 0
+  margin-top: 1px
+
+.marketplaceImg
+  width: 54px
+  height: 54px
+  object-fit: contain
+  display: block
+
+.marketplaceItem:first-child
+  .marketplaceIconBox,
+  .marketplaceImg
+    border-radius: 12px
+    overflow: hidden
+
+.marketplaceBody
+  flex: 1
+  min-width: 0
+
+.marketplaceTitleRow
+  display: inline-flex
+  align-items: center
+  gap: 4px
+  margin-bottom: 4px
+
+.marketplaceTitleText
+  font-family: $atomFont
+  font-optical-sizing: auto
+  font-size: 15px
+  font-weight: 700
+  line-height: 1.25
+  color: rgb(15, 23, 42)
+  transition: color 150ms ease
+
+  .marketplaceItem:hover &
+    color: vars.$blue
+
+.marketplaceChevron
+  color: #94a3b8
+  flex-shrink: 0
+  transition: transform 150ms ease, color 150ms ease
+
+  .marketplaceItem:hover &
+    transform: translateX(2px)
+    color: vars.$blue
+
+.marketplaceDesc
+  margin: 2px 0 0
+  font-family: $atomFont
+  font-optical-sizing: auto
+  font-size: 13px
+  font-weight: 400
+  line-height: 1.625
+  color: #64748b
+
+.megaColHeading
+  font-family: $atomFont
+  font-optical-sizing: auto
+  font-size: 13px
+  font-weight: 700
+  color: vars.$ink
+  margin-bottom: 14px
+
+.megaList
+  list-style: none
+  margin: 0
+  padding: 0
+  display: flex
+  flex-direction: column
+  gap: 4px
+
+.megaListLink
+  display: inline-flex
+  align-items: center
+  gap: 9px
+  padding: 5px 2px
+  border-radius: 6px
+  font-family: $atomFont
+  font-optical-sizing: auto
+  font-size: 12.5px
+  font-weight: 500
+  color: #334155
+  text-decoration: none
+  cursor: pointer
+  transition: color 150ms ease
+
+  &:hover
+    color: vars.$blue
+
+.megaListIcon
+  color: #64748b
+  flex-shrink: 0
+  transition: color 150ms ease
+
+  .megaListLink:hover &
+    color: vars.$blue
+
+.megaBadge
+  display: inline-flex
+  align-items: center
+  padding: 1px 7px
+  border-radius: 9999px
+  background-color: #eef2ff
+  color: #4f46e5
+  font-size: 10px
+  font-weight: 700
+  letter-spacing: 0.01em
+
+@media (max-width: 1060px)
+  .megaMenuPanel
+    width: auto
+    grid-template-columns: 1fr 1fr 1fr
+
+  .megaColLeft,
+  .megaColMiddle,
+  .megaColRight
+    width: auto
+    min-height: auto

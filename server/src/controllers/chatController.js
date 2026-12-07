@@ -131,7 +131,7 @@ module.exports.addMessage = async (req, res, next) => {
 
     await t.commit();
 
-    // собеседнику в сокет уходит превью, где interlocutor — это отправитель
+  
     controller.getChatController().emitNewMessage(interlocutorId, {
       message,
       preview: toPreview(conversation, message, senderUser, recipientParticipant),
@@ -159,7 +159,7 @@ module.exports.getChat = async (req, res, next) => {
     const conversation = await findConversationBetween(userId, interlocutorId);
 
     if (!conversation) {
-      // беседы ещё нет — это не ошибка, просто пустой диалог
+
       return res.send({ messages: [], interlocutor, conversationData: null });
     }
 

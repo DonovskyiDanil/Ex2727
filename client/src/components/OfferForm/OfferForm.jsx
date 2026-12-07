@@ -52,7 +52,6 @@ const OfferForm = props => {
     data.append('offerData', values.offerData);
     data.append('customerId', customerId);
     const result = await setNewOffer(data);
-    // Форму очищаем и сообщаем об успехе только если сервер принял оффер
     if (addOffer.fulfilled.match(result)) {
       resetForm();
       toast.success('Your offer was sent and is waiting for moderator approval');

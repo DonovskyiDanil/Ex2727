@@ -10,17 +10,17 @@ module.exports = {
       firstName: {
         type: Sequelize.STRING,
         allowNull: false,
-        field: 'firstName', //
+        field: 'firstName', 
       },
       lastName: {
         type: Sequelize.STRING,
         allowNull: false,
-        field: 'lastName', //
+        field: 'lastName', 
       },
       displayName: {
         type: Sequelize.STRING,
         allowNull: false,
-        field: 'displayName', //
+        field: 'displayName', 
       },
       password: {
         type: Sequelize.STRING,
@@ -37,7 +37,7 @@ module.exports = {
         defaultValue: 'anon.png',
       },
       role: {
-        // Добавляем admin и moderator, как в твоем SQL
+
         type: Sequelize.ENUM('customer', 'creator', 'admin', 'moderator'),
         allowNull: false,
       },
@@ -49,10 +49,9 @@ module.exports = {
       accessToken: {
         type: Sequelize.TEXT,
         allowNull: true,
-        field: 'accessToken', //
+        field: 'accessToken', 
       },
       rating: {
-        // В SQL double precision — это DOUBLE
         type: Sequelize.DOUBLE,
         allowNull: false,
         defaultValue: 0,
@@ -61,7 +60,7 @@ module.exports = {
       .then(() => queryInterface.addConstraint('Users', {
         type: 'check',
         fields: ['balance'],
-        name: 'Users_balance_ck', // Имя из твоего SQL скрипта
+        name: 'Users_balance_ck', 
         where: {
           balance: {
             [Sequelize.Op.gte]: 0,

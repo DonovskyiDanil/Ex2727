@@ -1,0 +1,1 @@
+import{C as r}from"./index-A5ZPTP1J.js";const c=a=>a&&a!=="anon.png"?`${r.publicURL}${a}`:r.ANONYM_IMAGE_PATH,l=a=>{const t=a.currentTarget;t.dataset.avatarFallback!=="true"&&(t.dataset.avatarFallback="true",t.src=r.ANONYM_IMAGE_PATH)},s=a=>{delete a.currentTarget.dataset.avatarFallback};export{s as c,c as g,l as h};

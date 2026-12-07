@@ -1,0 +1,97 @@
+[
+  {
+    "message": "Invalid email or password",
+    "code": 401,
+    "time": 1795224278578
+  },
+  {
+    "message": "Invalid email or password",
+    "code": 401,
+    "time": 1795224338392
+  },
+  {
+    "message": "Invalid email or password",
+    "code": 401,
+    "time": 1795224339489
+  },
+  {
+    "message": "Invalid email or password",
+    "code": 401,
+    "time": 1795224568318
+  },
+  {
+    "message": "relation \"Users\" does not exist",
+    "code": 500,
+    "time": 1795228681076
+  },
+  {
+    "message": "relation \"Users\" does not exist",
+    "code": 500,
+    "time": 1795228790480
+  },
+  {
+    "message": "relation \"Users\" does not exist",
+    "code": 500,
+    "time": 1795228791674
+  },
+  {
+    "message": "relation \"Users\" does not exist",
+    "code": 500,
+    "time": 1795228798298
+  },
+  {
+    "message": "relation \"Users\" does not exist",
+    "code": 500,
+    "time": 1795228873862
+  },
+  {
+    "message": "Invalid email or password",
+    "code": 401,
+    "time": 1795229241353
+  },
+  {
+    "message": "Validation error",
+    "code": 500,
+    "time": 1795229450641
+  },
+  {
+    "message": "Validation error",
+    "code": 500,
+    "time": 1795229580506
+  },
+  {
+    "message": "Offer not found or already moderated",
+    "code": 400,
+    "time": 1795229862093
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1795234040527
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1795283319909
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1795288186087
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1795294538732
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1795298716126
+  },
+  {
+    "message": "jwt expired",
+    "code": 401,
+    "time": 1795303473062
+  }
+]

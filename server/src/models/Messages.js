@@ -35,7 +35,7 @@ module.exports = (sequelize, DataTypes) => {
       defaultValue: DataTypes.NOW,
     },
   }, {
-    tableName: 'Messages', // Строго как в pgAdmin
+    tableName: 'Messages', 
     timestamps: false,
   });
 

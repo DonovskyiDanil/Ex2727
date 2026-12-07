@@ -7,7 +7,7 @@ import styles from '../ContestForm/ContestForm.module.sass';
 const OptionalSelects = props => {
   switch (props.contestType) {
     case CONSTANTS.NAME_CONTEST: {
-      return null; // Скрываем эти вопросы
+      return null; 
     }
     case CONSTANTS.LOGO_CONTEST: {
       return (

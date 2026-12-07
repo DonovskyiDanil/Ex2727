@@ -1,18 +1,13 @@
-import {
-  EVENTS_STORAGE_KEY,
-  EVENTS_SYNC_EVENT,
-  countExpiredEvents,
-  emitEventsSync,
-} from '../../components/EventsBadge/useExpiredEventsCount';
 import React from 'react';
 import { connect } from 'react-redux';
 import { Link } from 'react-router-dom';
 import styles from './Header.module.sass';
 import CONSTANTS from '../../constants';
-import { clearUserStore, getUser } from '../../store/slices/userSlice';
+import { clearUserStore } from '../../store/slices/userSlice';
+import { getUser } from '../../store/slices/userSlice';
 import withRouter from '../../hocs/withRouter';
+import { clearAvatarFallback, getAvatarSrc, handleAvatarError } from '../../utils/avatar';
 import EventsBadge from '../EventsBadge/EventsBadge';
-import { changeChatShow } from '../../store/slices/chatSlice';
 
 class Header extends React.Component {
   componentDidMount() {
@@ -32,43 +27,33 @@ class Header extends React.Component {
     this.props.navigate('/startContest');
   };
 
-  openMessages = () => {
-    this.props.changeChatShow();
-  };
-
   renderLoginButtons = () => {
     if (this.props.data) {
-      const isModerator = this.props.data.role === CONSTANTS.MODERATOR;
-      const isCustomer = this.props.data.role === CONSTANTS.CUSTOMER;
       return (
         <>
           <div className={styles.userInfo}>
             <img
-              src={
-                this.props.data.avatar === 'anon.png'
-                  ? CONSTANTS.ANONYM_IMAGE_PATH
-                  : `${CONSTANTS.publicURL}${this.props.data.avatar}`
-              }
+              src={getAvatarSrc(this.props.data.avatar)}
               alt="user"
+              onError={handleAvatarError}
+              onLoad={clearAvatarFallback}
             />
             <span>{`Hi, ${this.props.data.displayName}`}</span>
-            {isCustomer && <EventsBadge />}
             <img
               src={`${CONSTANTS.STATIC_IMAGES_PATH}menu-down.png`}
               alt="menu"
             />
             <ul>
-              {!isModerator && (
-                <li>
-                  <Link to="/dashboard" style={{ textDecoration: 'none' }}>
-                    <span>View Dashboard</span>
-                  </Link>
-                </li>
-              )}
-              {isModerator && (
+              {this.props.data.role === CONSTANTS.MODERATOR ? (
                 <li>
                   <Link to="/offersReview" style={{ textDecoration: 'none' }}>
                     <span>Review Offers</span>
+                  </Link>
+                </li>
+              ) : (
+                <li>
+                  <Link to="/dashboard" style={{ textDecoration: 'none' }}>
+                    <span>View Dashboard</span>
                   </Link>
                 </li>
               )}
@@ -77,36 +62,38 @@ class Header extends React.Component {
                   <span>My Account</span>
                 </Link>
               </li>
-              {!isModerator && (
-                <li>
-                  <span onClick={this.openMessages}>Messages</span>
-                </li>
-              )}
-              {this.props.data.role === CONSTANTS.CREATOR && (
-                <li>
-                  <Link to="/dashboard" style={{ textDecoration: 'none' }}>
-                    <span>Affiliate Dashboard</span>
-                  </Link>
-                </li>
-              )}
-              {isCustomer && (
-                <li>
-                  <Link to="/events" style={{ textDecoration: 'none' }}>
-                    <span>Events</span>
-                    <EventsBadge />
-                  </Link>
-                </li>
+              {this.props.data.role !== CONSTANTS.MODERATOR && (
+                <>
+                  <li>
+                    <Link
+                      to="http:/www.google.com"
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <span>Messages</span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="http:/www.google.com"
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <span>Affiliate Dashboard</span>
+                    </Link>
+                  </li>
+                </>
               )}
               <li>
                 <span onClick={this.logOut}>Logout</span>
               </li>
             </ul>
           </div>
-          <img
-            src={`${CONSTANTS.STATIC_IMAGES_PATH}email.png`}
-            className={styles.emailIcon}
-            alt="email"
-          />
+          {this.props.data.role !== CONSTANTS.MODERATOR && (
+            <img
+              src={`${CONSTANTS.STATIC_IMAGES_PATH}email.png`}
+              className={styles.emailIcon}
+              alt="email"
+            />
+          )}
         </>
       );
     }
@@ -141,7 +128,7 @@ class Header extends React.Component {
           <div className={styles.numberContainer}>
             <img src={`${CONSTANTS.STATIC_IMAGES_PATH}phone.png`} alt="phone" />
             <a href="tel:(877)355-3585" className={styles.phoneNumber}>
-              (877)&nbsp;355-3585
+            (877)&nbsp;355-3585
             </a>
           </div>
           <div className={styles.userButtonsContainer}>
@@ -150,11 +137,11 @@ class Header extends React.Component {
         </div>
         <div className={styles.navContainer}>
           <Link to="/">
-            <img
-              src={`${CONSTANTS.STATIC_IMAGES_PATH}blue-logo.png`}
-              className={styles.logo}
-              alt="blue_logo"
-            />
+          <img
+            src={`${CONSTANTS.STATIC_IMAGES_PATH}blue-logo.png`}
+            className={styles.logo}
+            alt="blue_logo"
+          />
           </Link>
           <div className={styles.leftNav}>
             <div className={styles.nav}>
@@ -178,17 +165,17 @@ class Header extends React.Component {
                 </li>
                 <li>
                   <span>CONTESTS</span>
+                  {data?.role === CONSTANTS.CUSTOMER && <EventsBadge />}
                   <img
                     src={`${CONSTANTS.STATIC_IMAGES_PATH}menu-down.png`}
                     alt="menu"
                   />
                   <ul>
                     <li><Link to="/how-it-works" className={styles.navLink}>HOW IT WORKS</Link></li>
-                    {data && data.role === CONSTANTS.CUSTOMER && (
+                    {data?.role === CONSTANTS.CUSTOMER && (
                       <li>
-                        <Link to="/events" className={styles.navLink}>
-                          EVENTS<EventsBadge />
-                        </Link>
+                        <Link to="/events" className={styles.navLink}>EVENTS</Link>
+                        <EventsBadge />
                       </li>
                     )}
                     <li><a href="http://www.google.com">PRICING</a></li>
@@ -243,14 +230,17 @@ class Header extends React.Component {
               </ul>
             </div>
 
+            {/* БЛОК КНОПОК ДЕЙСТВИЯ */}
             {data && (
               <>
+                {/* Кнопка для Модератора */}
                 {data.role === CONSTANTS.MODERATOR && (
-                  <Link to="/offersReview" className={styles.startContestBtn} style={{ textDecoration: 'none' }}>
+                  <Link to="/moderator" className={styles.startContestBtn} style={{ textDecoration: 'none' }}>
                     REVIEW OFFERS
                   </Link>
                 )}
 
+                {/* Кнопка для Клиента */}
                 {data.role === CONSTANTS.CUSTOMER && (
                   <div className={styles.startContestBtn} onClick={this.startContests}>
                     START CONTEST
@@ -269,7 +259,6 @@ const mapStateToProps = (state) => state.userStore;
 const mapDispatchToProps = (dispatch) => ({
   getUser: () => dispatch(getUser()),
   clearUserStore: () => dispatch(clearUserStore()),
-  changeChatShow: () => dispatch(changeChatShow()),
 });
 
 export default withRouter(connect(mapStateToProps, mapDispatchToProps)(Header));

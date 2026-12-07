@@ -26,19 +26,16 @@ const isUploadedContestImage = (fileName) => {
   return fs.existsSync(path.resolve(__dirname, '../../public/images', fileName));
 };
 
-// --- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ---
+
 
 module.exports.login = async (req, res, next) => {
   try {
     const { email, password } = req.body;
-
     if (!email || !password) {
       return next(new InvalidCredentialsError());
     }
 
     const user = await db.Users.findOne({ where: { email } });
-    // Одинаковый ответ и когда пользователя нет, и когда пароль неверный:
-    // иначе форма логина превращается в инструмент перебора существующих email.
     if (!user) {
       return next(new InvalidCredentialsError());
     }
@@ -98,7 +95,7 @@ module.exports.getUser = async (req, res, next) => {
   }
 };
 
-// --- ОПЛАТА ---
+
 
 module.exports.payment = async (req, res, next) => {
   let transaction;
@@ -168,7 +165,7 @@ module.exports.payment = async (req, res, next) => {
   }
 };
 
-// --- ОЦЕНКИ И СТАТИСТИКА ---
+
 
 module.exports.changeMark = async (req, res, next) => {
   let transaction;
@@ -339,7 +336,7 @@ module.exports.updateUser = async (req, res, next) => {
   }
 };
 
-// --- ЗАВДАННЯ 7 ---
+
 
 module.exports.getUsersCountByRole = async (req, res, next) => {
   try {
@@ -363,7 +360,7 @@ module.exports.getUsersCountByRole = async (req, res, next) => {
   }
 };
 
-// --- ЗАВДАННЯ 8 ---
+
 
 module.exports.applyHolidayCashback = async (req, res, next) => {
   let transaction;
@@ -425,7 +422,7 @@ module.exports.applyHolidayCashback = async (req, res, next) => {
   }
 };
 
-// --- ЗАВДАННЯ 9 ---
+
 
 module.exports.payTopCreatives = async (req, res, next) => {
   let transaction;

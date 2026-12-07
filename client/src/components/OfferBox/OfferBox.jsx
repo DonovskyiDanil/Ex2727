@@ -6,6 +6,7 @@ import withRouter from '../../hocs/withRouter';
 import { goToExpandedDialog } from '../../store/slices/chatSlice';
 import { changeMark, clearChangeMarkError, changeShowImage } from '../../store/slices/contestByIdSlice';
 import CONSTANTS from '../../constants';
+import { clearAvatarFallback, getAvatarSrc, handleAvatarError } from '../../utils/avatar';
 import styles from './OfferBox.module.sass';
 
 const OfferBox = (props) => {
@@ -29,11 +30,10 @@ const OfferBox = (props) => {
   const displayName = User.displayName || '';
   const fullName = `${firstName} ${lastName}`.trim() || displayName || 'Creative';
   const email = User.email || 'Email unavailable';
-  const avatar = User.avatar || 'anon.png';
 
   const [confirmAction, setConfirmAction] = useState(null);
   const [offerRating, setOfferRating] = useState(Number(data.mark) || 0);
-  // Фиксируем оценку после того, как пользователь выбрал звёзды
+
   const [isRatingLocked, setIsRatingLocked] = useState(Boolean(Number(data.mark)));
   const [showCheckmark, setShowCheckmark] = useState(false);
   const isSubmittingRef = useRef(false);
@@ -134,12 +134,10 @@ const OfferBox = (props) => {
         <div className={styles.userInfo}>
           <div className={styles.creativeInfoContainer}>
             <img
-              src={
-                avatar === 'anon.png'
-                  ? CONSTANTS.ANONYM_IMAGE_PATH
-                  : `${CONSTANTS.publicURL}${avatar}`
-              }
+              src={getAvatarSrc(User.avatar)}
               alt="user"
+              onError={handleAvatarError}
+              onLoad={clearAvatarFallback}
             />
             <div className={styles.nameAndEmail}>
               <span>{fullName}</span>

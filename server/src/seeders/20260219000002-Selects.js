@@ -34,7 +34,7 @@ module.exports = {
     ], {});
   },
 
-  // ОБЯЗАТЕЛЬНО ДОБАВЛЯЕМ ЭТОТ БЛОК:
+
   down: (queryInterface, Sequelize) => {
     return queryInterface.bulkDelete('Selects', null, {});
   },

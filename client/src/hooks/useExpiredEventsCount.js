@@ -15,8 +15,12 @@ export const useExpiredEventsCount = () => {
   const dispatch = useDispatch();
   const { data: user } = useSelector((state) => state.userStore);
   const { events, userId } = useSelector((state) => state.eventsStore);
-  const customerId = user?.role === 'customer' ? String(user.id) : null;
-  const [count, setCount] = useState(0);
+  const rawCustomerId = user?.id ?? user?._id;
+  const customerId =
+    user?.role === 'customer' && rawCustomerId != null
+      ? String(rawCustomerId)
+      : null;
+  const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
     if (customerId !== userId) {
@@ -26,11 +30,9 @@ export const useExpiredEventsCount = () => {
 
   const visibleEvents = customerId === userId ? events : EMPTY_EVENTS;
   useEffect(() => {
-    const recalculate = () => setCount(countEventsNeedingReminder(visibleEvents));
-    recalculate();
-    const interval = setInterval(recalculate, 1000);
+    const interval = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(interval);
-  }, [visibleEvents]);
+  }, []);
 
-  return count;
+  return countEventsNeedingReminder(visibleEvents, now);
 };

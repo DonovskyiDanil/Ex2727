@@ -8,6 +8,7 @@ import {
 } from '../../../../store/slices/chatSlice';
 import styles from './ChatHeader.module.sass';
 import CONSTANTS from '../../../../constants';
+import { clearAvatarFallback, getAvatarSrc, handleAvatarError } from '../../../../utils/avatar';
 
 const ChatHeader = (props) => {
   const changeFavorite = (data, event) => {
@@ -21,7 +22,7 @@ const ChatHeader = (props) => {
   };
 
   const { interlocutor, backToDialogList, chatData } = props;
-  const { avatar, firstName } = interlocutor;
+  const { avatar, firstName } = interlocutor || {};
   const isFavorite = !!(chatData && chatData.favoriteList);
   const isBlocked = !!(chatData && chatData.blackList);
   return (
@@ -38,12 +39,10 @@ const ChatHeader = (props) => {
       <div className={styles.infoContainer}>
         <div>
           <img
-            src={
-              !avatar || avatar === 'anon.png'
-                ? CONSTANTS.ANONYM_IMAGE_PATH
-                : `${CONSTANTS.publicURL}${avatar}`
-            }
+            src={getAvatarSrc(avatar)}
             alt="user"
+            onError={handleAvatarError}
+            onLoad={clearAvatarFallback}
           />
           <span>{firstName}</span>
         </div>

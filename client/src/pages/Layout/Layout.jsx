@@ -15,6 +15,7 @@ const Layout = () => {
   const { pathname } = useLocation();
   const dispatch = useDispatch();
   const { data: user, isFetching, error } = useSelector((state) => state.userStore);
+
   const token = localStorage.getItem(CONSTANTS.ACCESS_TOKEN);
   const hasToken = Boolean(token && token !== 'null' && token !== 'undefined');
 
@@ -27,7 +28,9 @@ const Layout = () => {
   if (hasToken && !user) {
     return error ? (
       <div role="alert">Unable to verify your session. Refresh the page or sign in again.</div>
-    ) : <Spinner />;
+    ) : (
+      <Spinner />
+    );
   }
 
   const isModeratorPage = pathname === '/offersReview' || pathname === '/moderator';
@@ -43,14 +46,16 @@ const Layout = () => {
     return <Navigate to="/offersReview" replace />;
   }
 
+  const isHowItWorksPathname = pathname === '/how-it-works';
+
   if (user?.role === CONSTANTS.MODERATOR) {
     return (
       <div className={styles.container}>
-        <Header />
+        {!isHowItWorksPathname && <Header />}
         <div className={styles.content}>
           <Outlet />
         </div>
-        <Footer />
+        {!isHowItWorksPathname && <Footer />}
       </div>
     );
   }
@@ -61,13 +66,13 @@ const Layout = () => {
   return (
     <div className={styles.container}>
       {isAuthPathname && <AuthHeader />}
-      {!isAuthPathname && <Header />}
+      {!isAuthPathname && !isHowItWorksPathname && <Header />}
       <div className={styles.content}>
         <Outlet />
       </div>
-      {!isAuthPathname && <Footer />}
+      {!isAuthPathname && !isHowItWorksPathname && <Footer />}
       {isRegisterPathname && <RegistrationFooter />}
-      {!isAuthPathname && hasToken && <ChatContainer />}
+      {!isAuthPathname && !isHowItWorksPathname && hasToken && <ChatContainer />}
     </div>
   );
 };

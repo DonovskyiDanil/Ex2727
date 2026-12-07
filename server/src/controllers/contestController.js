@@ -19,7 +19,7 @@ const createEmailTransporter = () => {
   });
 };
 
-// --- МЕТОДЫ ДЛЯ МОДЕРАТОРА ---
+
 
 module.exports.getOffersModeration = async (req, res, next) => {
   try {
@@ -122,7 +122,7 @@ module.exports.changeOfferStatus = async (req, res, next) => {
   }
 };
 
-// --- ОСТАЛЬНЫЕ МЕТОДЫ ---
+
 
 module.exports.dataForContest = async (req, res, next) => {
   try {
@@ -249,8 +249,7 @@ module.exports.setNewOffer = async (req, res, next) => {
 
     const offer = await contestQueries.createOffer(obj);
 
-    // Отдаём клиенту нормальный объект оффера с автором,
-    // а не сырой tokenData, у которого нет ни rating, ни id.
+
     const author = await db.Users.findByPk(req.tokenData.userId, {
       attributes: ['id', 'firstName', 'lastName', 'displayName', 'email', 'avatar', 'rating'],
     });
@@ -265,7 +264,6 @@ module.exports.setNewOffer = async (req, res, next) => {
   }
 };
 
-// ВИПРАВЛЕНО: Чіткий розподіл дій модератора (approve -> approved) та кастомера (resolve -> won)
 module.exports.setOfferStatus = async (req, res, next) => {
   let transaction;
   try {

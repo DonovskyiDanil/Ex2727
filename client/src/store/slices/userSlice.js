@@ -6,7 +6,7 @@ import { changeEditModeOnUserProfile } from './userProfileSlice';
 const USER_SLICE_NAME = 'user';
 
 const initialState = {
-  isFetching: false, // ✅ было true — это ломало логику
+  isFetching: false, 
   error: null,
   data: null,
 };
@@ -25,7 +25,6 @@ export const getUser = createAsyncThunk(
 
       return data;
     } catch (err) {
-      // ✅ если пользователь не авторизован — это нормально
       if (err.response?.status === 401) {
         return rejectWithValue(null);
       }

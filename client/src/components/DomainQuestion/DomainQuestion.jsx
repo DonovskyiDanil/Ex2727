@@ -6,7 +6,7 @@ import CONSTANTS from '../../constants';
 const DomainQuestion = ({ contestType }) => {
   const { setFieldValue, values } = useFormikContext();
 
-  // Только показывать для NAME_CONTEST
+
   if (contestType !== CONSTANTS.NAME_CONTEST) {
     return null;
   }

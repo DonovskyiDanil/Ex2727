@@ -80,7 +80,6 @@ class ContestForm extends React.Component {
               industry: '',
               focusOfWork: '',
               targetCustomer: '',
-              // Ініціалізуємо порожні значення для двох нових селектів
               ventureType: '',
               designStyle: '',
               file: '',

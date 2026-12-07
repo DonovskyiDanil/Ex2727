@@ -21,7 +21,6 @@ const readEventsFromStorage = () => {
         return parsed;
       }
     } catch {
-      // Ignore malformed JSON or storage errors
     }
   }
   return [];

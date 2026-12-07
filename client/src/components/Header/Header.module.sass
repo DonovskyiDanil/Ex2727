@@ -24,7 +24,7 @@
     .startContestBtn
       text-align: center
       max-width: 340px
-      cursor: var(--black-hand-cursor)
+      cursor: pointer
       padding: 10px 22px
       border: 2px solid #28d2d0
       color: #28d2d0
@@ -67,7 +67,7 @@
             align-items: center
             justify-content: flex-start
             margin-right: 30px
-            cursor: var(--black-hand-cursor)
+            cursor: pointer 
             @media(max-width: 700px)
               width: 100%
               padding: 0 15px
@@ -92,7 +92,7 @@
               margin: 0
               width: 160px
               display: none
-              cursor: var(--black-arrow-cursor)
+              cursor: default 
 
               .last
                 width: 100%
@@ -114,7 +114,7 @@
                   font-size: 12px
                   text-decoration: none
                   color: #333
-                  cursor: var(--black-hand-cursor)
+                  cursor: pointer 
 
                   &:hover
                     color: #f27e51
@@ -124,7 +124,7 @@
               font-size: 15px
               font-weight: 300
               padding: 15px 0
-              cursor: var(--black-hand-cursor)
+              cursor: pointer 
 
   .loginSignnUpHeaders
     margin-top: 30px
@@ -152,7 +152,7 @@
       .emailIcon
         padding: 0 15px
         border-right: 1px solid #ebebeb
-        cursor: var(--black-hand-cursor)
+        cursor: pointer 
 
       .userInfo
         display: flex
@@ -160,7 +160,7 @@
         align-items: center
         padding: 0 15px
         border-right: 1px solid #ebebeb
-        cursor: var(--black-hand-cursor)
+        cursor: pointer 
 
         &:hover
           ul
@@ -174,50 +174,40 @@
           padding: 5px 0
           list-style: none
           background: white
-          min-width: 180px
-          width: max-content
-          box-sizing: border-box
+          width: 180px
           display: none
-          cursor: var(--black-arrow-cursor)
+          cursor: default
 
           li
             text-align: left
-            padding: 6px 12px
-            box-sizing: border-box
 
             &:hover
               background: #f9fafb
 
-            a
-              display: flex
-              align-items: center
-              justify-content: space-between
-              gap: 8px
-              width: 100%
-              color: #333
-              font-size: 14px
-              line-height: 1.2
-
             span
               display: inline-block
-              padding: 0
-              margin-left: 0
+              padding: 5px 15px
               color: #333
-              font-size: 14px
-              line-height: 1.2
-              cursor: var(--black-hand-cursor)
+              font-size: 16px
+              cursor: pointer
 
         img
           width: 20px
           height: 20px
+          flex-shrink: 0
 
         img:first-of-type
-          width: 20px
-          height: 20px
           object-fit: cover
           border-radius: 50%
 
-        > span
+        img:last-of-type
+          width: 10px
+          height: 10px
+          margin-left: 4px
+          border-radius: 0
+          object-fit: contain
+
+        span
           padding: 0
           margin-left: 5px
           color: #718888
@@ -231,7 +221,7 @@
         font-weight: 400
         font-size: 14px
         border-right: 1px solid #ebebeb
-        cursor: var(--black-hand-cursor)
+        cursor: pointer 
 
     .numberContainer
       text-decoration: none
@@ -244,7 +234,7 @@
       border-left: 1px solid #ebebeb
       margin-left: 120px
       height: 40px
-      cursor: var(--black-hand-cursor)
+      cursor: pointer 
       @media(max-width: 600px)
         margin-left: 10px
       @media(max-width: 360px)
@@ -282,4 +272,4 @@
       letter-spacing: 0.3px
       color: lightyellow
       text-decoration: underline
-      cursor: var(--black-hand-cursor)
+      cursor: pointer

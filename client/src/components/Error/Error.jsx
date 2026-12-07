@@ -11,13 +11,12 @@ const Error = (props) => {
       case 400:
         return text || 'Check the input data';
       case 401:
-        // Сервер намеренно не уточняет, что именно неверно (email или пароль)
-        return text || 'Invalid email or password';
-      case 403: // отказ банка
+        return 'Unable to sign in. Please try again.';
+      case 403: 
       case 404:
       case 406:
       case 409:
-      case 423: // недостаточно прав
+      case 423: 
         return text || 'Server Error';
       default:
         return 'Server Error';

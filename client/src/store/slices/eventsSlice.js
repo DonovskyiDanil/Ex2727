@@ -4,22 +4,57 @@ const EVENTS_SLICE_NAME = 'events';
 const LEGACY_STORAGE_KEY = 'events-data';
 const storageKeyForUser = (userId) => `${LEGACY_STORAGE_KEY}:${userId}`;
 
+const normalizeEvents = (events) =>
+  Array.isArray(events)
+    ? events.flatMap((event, index) => {
+        if (!event || typeof event !== 'object') return [];
+        const title = event.title ?? event.name;
+        const targetDate = event.targetDate ?? event.dateTime;
+        const notifyBefore = Number(event.notifyBefore ?? event.reminderMinutes ?? 15);
+        if (
+          typeof title !== 'string' ||
+          !title.trim() ||
+          !Number.isFinite(new Date(targetDate).getTime())
+        ) {
+          return [];
+        }
+        return [{
+          ...event,
+          id: event.id ?? `legacy-${index}-${new Date(targetDate).getTime()}`,
+          title: title.trim(),
+          targetDate,
+          notifyBefore: Number.isFinite(notifyBefore) && notifyBefore >= 0
+            ? notifyBefore
+            : 15,
+        }];
+      })
+    : [];
+
+const parseStoredEvents = (value) => {
+  try {
+    return normalizeEvents(JSON.parse(value));
+  } catch (error) {
+    console.error('Unable to parse saved event reminders:', error);
+    return [];
+  }
+};
+
 const readFromStorage = (userId) => {
   try {
     const key = storageKeyForUser(userId);
     const saved = localStorage.getItem(key);
-    if (saved) {
-      return JSON.parse(saved);
-    }
+    if (saved !== null) return parseStoredEvents(saved);
 
     const legacyEvents = localStorage.getItem(LEGACY_STORAGE_KEY);
     if (legacyEvents) {
-      localStorage.setItem(key, legacyEvents);
+      const events = parseStoredEvents(legacyEvents);
+      localStorage.setItem(key, JSON.stringify(events));
       localStorage.removeItem(LEGACY_STORAGE_KEY);
-      return JSON.parse(legacyEvents);
+      return events;
     }
     return [];
-  } catch {
+  } catch (error) {
+    console.error('Unable to load saved event reminders:', error);
     return [];
   }
 };
@@ -28,8 +63,8 @@ const writeToStorage = (userId, events) => {
   if (!userId) return;
   try {
     localStorage.setItem(storageKeyForUser(userId), JSON.stringify(events));
-  } catch {
-    // localStorage может быть недоступен (приватный режим) — просто игнорируем
+  } catch (error) {
+    console.error('Unable to save event reminders:', error);
   }
 };
 
@@ -73,10 +108,10 @@ const { actions, reducer } = eventsSlice;
 
 export const { addEvent, deleteEvent, clearEvents, setEventsUser } = actions;
 
-// Кол-во событий, время которых уже наступило — именно оно показывается
-// красным бейджиком в шапке на любой странице.
+
 export const countEventsNeedingReminder = (events, now = Date.now()) =>
-  events.filter((event) => {
+  (Array.isArray(events) ? events : []).filter((event) => {
+    if (!event || typeof event !== 'object') return false;
     const reminderAt =
       new Date(event.targetDate).getTime() - Number(event.notifyBefore) * 60_000;
     return Number.isFinite(reminderAt) && reminderAt <= now;

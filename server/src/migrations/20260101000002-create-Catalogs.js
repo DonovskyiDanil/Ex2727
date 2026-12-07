@@ -10,14 +10,14 @@ module.exports = {
       userId: {
         type: Sequelize.INTEGER,
         allowNull: false,
-        field: 'userId', //
+        field: 'userId', 
         references: { model: 'Users', key: 'id' },
         onDelete: 'CASCADE',
       },
       catalogName: {
         type: Sequelize.STRING,
         allowNull: false,
-        field: 'catalogName', //
+        field: 'catalogName', 
       },
     });
   },

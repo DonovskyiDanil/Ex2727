@@ -2,9 +2,9 @@ module.exports = (sequelize, DataTypes) => {
   const Rating = sequelize.define('Ratings', {
     offerId: {
       type: DataTypes.INTEGER,
-      primaryKey: true, // Составной ключ
+      primaryKey: true,
       allowNull: false,
-      field: 'offerId', // Соответствие кавычкам в SQL
+      field: 'offerId', 
       references: {
         model: 'Offers',
         key: 'id',
@@ -12,16 +12,16 @@ module.exports = (sequelize, DataTypes) => {
     },
     userId: {
       type: DataTypes.INTEGER,
-      primaryKey: true, // Составной ключ
+      primaryKey: true, 
       allowNull: false,
-      field: 'userId', // Соответствие кавычкам в SQL
+      field: 'userId', 
       references: {
         model: 'Users',
         key: 'id',
       },
     },
     mark: {
-      type: DataTypes.DOUBLE, // double precision в SQL
+      type: DataTypes.DOUBLE, 
       allowNull: false,
       defaultValue: 0,
       validate: {
@@ -30,7 +30,7 @@ module.exports = (sequelize, DataTypes) => {
       },
     },
   }, {
-    tableName: 'Ratings', // Строго как в pgAdmin
+    tableName: 'Ratings', 
     timestamps: false,
   });
 

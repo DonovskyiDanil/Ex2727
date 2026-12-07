@@ -1,9 +1,11 @@
 .eventsPage
+  width: 100%
   padding: 40px 20px
   max-width: 900px
   margin: 0 auto
   font-family: 'Arial', sans-serif
   color: #333
+  box-sizing: border-box
 
 .pageTitle
   font-size: 2.5em
@@ -17,7 +19,11 @@
   border-radius: 8px
   padding: 30px
   margin-bottom: 40px
+  margin-left: auto
+  margin-right: auto
+  max-width: 560px
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05)
+  box-sizing: border-box
 
 .formGroup
   margin-bottom: 20px
@@ -29,7 +35,8 @@
     color: #4a5568
 
   input[type="text"],
-  input[type="datetime-local"]
+  input[type="datetime-local"],
+  select
     width: 100%
     padding: 12px
     border: 1px solid #cbd5e0
@@ -47,6 +54,7 @@
   color: #dc2626
   font-size: 0.9em
   margin-bottom: 15px
+  text-align: center
 
 .submitButton
   display: block
@@ -73,6 +81,8 @@
   border: 1px solid #e2e8f0
   border-radius: 8px
   padding: 20px
+  max-width: 760px
+  margin: 0 auto
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05)
 
 .noTimers

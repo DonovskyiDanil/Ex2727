@@ -72,7 +72,6 @@ const EventsPage = () => {
 
     setTimers((prevTimers) => {
       const updatedTimers = [...prevTimers, newTimer];
-      // Sort timers by closest event first
       return updatedTimers.sort((a, b) => parseISO(a.dateTime).getTime() - parseISO(b.dateTime).getTime());
     });
 

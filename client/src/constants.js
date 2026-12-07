@@ -1,50 +1,46 @@
 const env = process.env.NODE_ENV || 'development';
 
-/**
- * ВАЖНО: Браузер не понимает имя сервиса 'server-dev'. 
- * Если фронтенд запущен вне сети Docker (на хосте), он должен стучаться в localhost.
- * Если вы используете Nginx как прокси в Docker, здесь должен быть адрес прокси.
- */
+
 const serverIP = 'localhost'; 
 const serverPort = 5001;
 
 export default {
-  // Роли пользователей
+
   CUSTOMER: 'customer',
   CREATOR: 'creator',
   MODERATOR: 'moderator',
 
-  // Статусы конкурсов
+
   CONTEST_STATUS_ACTIVE: 'active',
   CONTEST_STATUS_FINISHED: 'finished',
   CONTEST_STATUS_PENDING: 'pending',
 
-  // Типы конкурсов
+
   NAME_CONTEST: 'name',
   LOGO_CONTEST: 'logo',
   TAGLINE_CONTEST: 'tagline',
 
-  // Статусы предложений (офферов)
+
   OFFER_STATUS_REJECTED: 'rejected',
   OFFER_STATUS_WON: 'won',
   OFFER_STATUS_PENDING: 'pending',
-  OFFER_STATUS_APPROVED: 'approved',   // Одобрено модератором
-  OFFER_STATUS_DISCARDED: 'discarded', // Отклонено модератором (спам/не цензура)
+  OFFER_STATUS_APPROVED: 'approved',   
+  OFFER_STATUS_DISCARDED: 'discarded', 
 
-  // Пути к изображениям
+
   STATIC_IMAGES_PATH: '/staticImages/',
   ANONYM_IMAGE_PATH: '/staticImages/anonym.png',
 
-  // Адреса API
+
   BASE_URL: `http://${serverIP}:${serverPort}/`,
   
   ACCESS_TOKEN: 'accessToken',
 
   publicURL: env === 'production'
-      ? `http://${serverIP}:80/images/` // В продакшене обычно через Nginx на 80 порту
+      ? `http://${serverIP}:80/images/`
       : `http://${serverIP}:${serverPort}/public/images/`,
 
-  // Режимы чата
+
   NORMAL_PREVIEW_CHAT_MODE: 'NORMAL_PREVIEW_CHAT_MODE',
   FAVORITE_PREVIEW_CHAT_MODE: 'FAVORITE_PREVIEW_CHAT_MODE',
   BLOCKED_PREVIEW_CHAT_MODE: 'BLOCKED_PREVIEW_CHAT_MODE',

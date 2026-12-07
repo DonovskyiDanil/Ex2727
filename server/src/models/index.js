@@ -31,7 +31,7 @@ fs
     db[model.name] = model;
   });
 
-// Associations
+
 db.Contests.belongsTo(db.Users, { foreignKey: 'userId', sourceKey: 'id' });
 db.Contests.hasMany(db.Offers, { foreignKey: 'contestId', targetKey: 'id' });
 
@@ -46,7 +46,7 @@ db.Offers.hasOne(db.Ratings, { foreignKey: 'offerId', targetKey: 'id' });
 db.Ratings.belongsTo(db.Users, { foreignKey: 'userId', targetKey: 'id' });
 db.Ratings.belongsTo(db.Offers, { foreignKey: 'offerId', targetKey: 'id' });
 
-// --- Chat associations ---
+
 db.Conversations.hasMany(db.Messages, { foreignKey: 'conversationId' });
 db.Messages.belongsTo(db.Conversations, { foreignKey: 'conversationId' });
 

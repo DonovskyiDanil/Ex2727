@@ -2,7 +2,7 @@ const http = require('http');
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const router = require('./router'); // Тот самый файл, который мы правили
+const router = require('./router'); 
 const controller = require('./socketInit');
 const handlerError = require('./handlerError/handler');
 const { logError } = require('./errorLogging');
@@ -39,7 +39,7 @@ const server = http.createServer(app);
 
 server.listen(PORT, () => {
   console.log(`Example app listening on port ${PORT}!`);
-  console.log(`Бэкенд готов принимать запросы на http://localhost:${PORT}`);
+  console.log(`The backend is ready to accept requests for http://localhost:${PORT}`);
 });
 
 controller.createConnection(server);
